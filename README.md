@@ -20,8 +20,8 @@ Repo ini sudah siap dihosting sebagai situs statis:
 1. Push repo ke GitHub (di org **Divino Project**).
 2. Buka **Settings → Pages**.
 3. **Source**: `Deploy from a branch` → Branch `main` → folder `/ (root)` → **Save**.
-4. Tunggu ~1 menit. URL situsnya:
-   `https://<org>.github.io/<nama-repo>/`
+4. Tunggu ~1 menit. URL situs live:
+   **https://divino-group.github.io/divino-sc-suite/**
 
 Karena `index.html` ada di root repo, situsnya langsung tampil di URL itu.
 

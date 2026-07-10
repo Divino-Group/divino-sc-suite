@@ -14,8 +14,8 @@
      cloud lintas perangkat.
    ============================================================ */
 window.DIVINO_CONFIG = {
-  SUPABASE_URL: "",       // <-- tempel Project URL di sini
-  SUPABASE_ANON_KEY: "",  // <-- tempel anon public key di sini
+  SUPABASE_URL: "https://pdqozmjfoldluipzqrqj.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkcW96bWpmb2xkbHVpcHpxcnFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MzA5MjQsImV4cCI6MjA5OTIwNjkyNH0.sJ1dE4lIEpZjW1haEBF45vZn-ByabUvD74Z4CcWDD9U",
 
   // Biarkan apa adanya kecuali kamu tahu mau mengubahnya:
   TABLE: "app_state",
