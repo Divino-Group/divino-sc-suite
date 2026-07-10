@@ -1,0 +1,13 @@
+# OS / editor cruft
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Local Claude Code settings
+.claude/
+
+# Local data backups exported from the app
+sc-suite-backup-*.json

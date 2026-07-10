@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<!-- saved from url=(0111)file:///C:/Users/arief/Downloads/Service%20Charge%20&%20KPI%20Suite%20%E2%80%94%20Divino%20Gili%20Air%20V2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Charge &amp; KPI Suite — Divino Gili Air</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0D1826}
+  input,select,textarea,button{font-family:inherit}
+  textarea{font-family:'Segoe UI',system-ui,sans-serif}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#43B0A5 !important}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#2A4162;border-radius:5px}
+  ::-webkit-scrollbar-track{background:transparent}
+</style>
+<!-- Cloud sync: your Supabase connection (edit config.js) + the Supabase browser client -->
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div id="app"><div style="min-height:100vh;background:#0D1826;color:#EAF0F7;font-family:&#39;Segoe UI&#39;, system-ui, sans-serif;padding:18px 20px 60px;"><div style="max-width:1220px;margin:0 auto;"><div style="display:flex;align-items:baseline;gap:12px;margin-bottom:4px;flex-wrap:wrap;"><h1 style="font-family:Georgia, &#39;Times New Roman&#39;, serif;font-size:26px;font-weight:400;margin:0px;">Service Charge &amp; KPI Suite</h1><span style="font-size:12px;color:#D4744F;letter-spacing:0.14em;text-transform:uppercase;">Divino Gili Air</span></div><div style="font-size:12.5px;color:#8CA3BD;margin-bottom:14px;">Score KPIs → totals feed the calculator → awards fund themselves from undistributed SC → one transfer amount per person. Every rule editable, every month reproducible.</div><div style="display:flex;gap:2px;border-bottom:1px solid #2A4162;margin-bottom:16px;flex-wrap:wrap;align-items:center;"><button data-action="tab" data-tab="calc" style="background:transparent;border:none;cursor:pointer;padding:9px 14px;font-size:14px;font-weight:500;color:#8CA3BD;border-bottom:2px solid transparent;">Calculator</button><button data-action="tab" data-tab="kpi" style="background:transparent;border:none;cursor:pointer;padding:9px 14px;font-size:14px;font-weight:500;color:#8CA3BD;border-bottom:2px solid transparent;">KPI Scores</button><button data-action="tab" data-tab="awards" style="background:transparent;border:none;cursor:pointer;padding:9px 14px;font-size:14px;font-weight:500;color:#8CA3BD;border-bottom:2px solid transparent;">Awards</button><button data-action="tab" data-tab="staff" style="background:transparent;border:none;cursor:pointer;padding:9px 14px;font-size:14px;font-weight:500;color:#8CA3BD;border-bottom:2px solid transparent;">Staff</button><button data-action="tab" data-tab="rules" style="background:transparent;border:none;cursor:pointer;padding:9px 14px;font-size:14px;font-weight:500;color:#8CA3BD;border-bottom:2px solid transparent;">Rules</button><button data-action="tab" data-tab="users" style="background:transparent;border:none;cursor:pointer;padding:9px 14px;font-size:14px;font-weight:500;color:#8CA3BD;border-bottom:2px solid transparent;">Users</button><button data-action="tab" data-tab="backup" style="background:transparent;border:none;cursor:pointer;padding:9px 14px;font-size:14px;font-weight:700;color:#EAF0F7;border-bottom:2px solid #D4744F;">Backup</button><div style="margin-left:auto;display:flex;align-items:center;gap:10px;padding-right:4px;"><span style="font-size:12px;color:#8CA3BD;">Management · <span style="color:#D9A44A;">Master</span></span><button data-action="logout" style="background:#1B2E47;color:#EAF0F7;border:1px solid #2A4162;border-radius:7px;padding:3px 10px;font-size:12px;cursor:pointer;font-weight:600;">Logout</button><div id="save-status" style="font-size:12px;color:#8CA3BD;"></div></div></div><div style="max-width:640px;"><div style="background:#152438;border:1px solid #2A4162;border-radius:10px;padding:14px;margin-bottom:14px;"><div style="font-family:Georgia, &#39;Times New Roman&#39;, serif;font-size:15px;margin-bottom:4px;color:#EAF0F7;">Export</div><div style="font-size:12.5px;color:#8CA3BD;margin-bottom:10px;">Data saves automatically inside this browser. Download a JSON backup after each payout — it's your audit trail and recovery path.</div><div style="display:flex;gap:8px;"><button data-action="export-json" style="background:#43B0A5;color:#08211E;border:1px solid #43B0A5;border-radius:7px;padding:6px 12px;font-size:13px;cursor:pointer;font-weight:600;">Download full backup (JSON)</button><button data-action="export-csv" style="background:#1B2E47;color:#EAF0F7;border:1px solid #2A4162;border-radius:7px;padding:6px 12px;font-size:13px;cursor:pointer;font-weight:600;">CSV for June 2026</button></div></div><div style="background:#152438;border:1px solid #2A4162;border-radius:10px;padding:14px;margin-bottom:14px;"><div style="font-family:Georgia, &#39;Times New Roman&#39;, serif;font-size:15px;margin-bottom:4px;color:#EAF0F7;">Restore from backup</div><textarea id="import-text" rows="5" placeholder="Paste the content of a backup JSON file here…" style="background:#0F1E30;border:1px solid #2A4162;color:#EAF0F7;border-radius:6px;padding:5px 8px;font-size:13px;width:100%;font-variant-numeric:tabular-nums;outline:none;font-family:monospace;resize:vertical;"></textarea><div style="margin-top:8px;"><button data-action="import-json" style="background:#1B2E47;color:#EAF0F7;border:1px solid #2A4162;border-radius:7px;padding:6px 12px;font-size:13px;cursor:pointer;font-weight:600;">Restore (replaces current data)</button></div></div><div style="background:#152438;border:1px solid #2A4162;border-radius:10px;padding:14px;border-color:#E0606044;"><div style="font-family:Georgia, &#39;Times New Roman&#39;, serif;font-size:15px;margin-bottom:4px;color:#E06060;">Reset</div><div style="font-size:12.5px;color:#8CA3BD;margin-bottom:10px;">Restores the workbook seed (staff, KPI matrices, awards, rule tables). All monthly entries are lost.</div><button data-action="reset" style="background:transparent;color:#E06060;border:1px solid #E06060;border-radius:7px;padding:6px 12px;font-size:13px;cursor:pointer;font-weight:600;">Reset to workbook seed</button></div></div><datalist id="teams"><option value="Receptionist"></option><option value="Bar"></option><option value="Waiters"></option><option value="Kitchen"></option><option value="Cashier"></option><option value="Housekeeping"></option><option value="Management"></option><option value="Cleaner/Porter"></option><option value="Butler"></option><option value="Security"></option><option value="Engineering"></option><option value="Spa"></option><option value="IT Support"></option><option value="Accounting"></option><option value="Steward"></option><option value="Marketing"></option><option value="Human Resource"></option><option value="Revenue"></option></datalist><datalist id="levels"><option value="Management"></option><option value="Manager"></option><option value="Assistant Manager"></option><option value="Restaurant Manager"></option><option value="Supervisor"></option><option value="Head"></option><option value="Staff"></option><option value="Part Time"></option><option value="Daily Worker"></option></datalist></div></div></div>
+<script>
+"use strict";
+(function () {
+
+/* ============================================================
+   Divino Gili Air — Service Charge & KPI Suite
+   Offline single-file build (vanilla JS, no framework, no build step).
+   Data persists in this browser via localStorage.
+
+   This build:
+   - Scores on a 0-100 point scale (e.g. indicator max 10, not 0.1).
+     Old 0-1 scale data in localStorage/backups migrates automatically.
+   - Numeric fields are text inputs with a sanitizer, so the caret
+     survives re-renders (fixes "typing 10 became 01").
+   - Access control: Master accounts see everything; Team Leader
+     accounts see only the KPI scoring tab for their assigned teams.
+     First run asks you to create the Master account.
+   ============================================================ */
+
+var STORAGE_KEY = "divino-sc-calculator-v1"; // same key as the React tool
+
+var C = {
+  bg: "#0D1826", panel: "#152438", panel2: "#1B2E47", line: "#2A4162",
+  text: "#EAF0F7", mut: "#8CA3BD", teal: "#43B0A5", tealDim: "#2E7A73",
+  terra: "#D4744F", gold: "#D9A44A", red: "#E06060", input: "#0F1E30",
+};
+
+var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var uid = function () { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); };
+var norm = function (s) { return String(s == null ? "" : s).trim().toLowerCase(); };
+
+/* ================= Seed data (from the workbook) ================= */
+
+var SEED_STAFF_RAW = [
+  ["Zulkifli Maliki","Housekeeping","Staff",1],["Hapizullah","Engineering","Supervisor",1],
+  ["Rizal Saputra","Engineering","Staff",1],["Sumaini","Housekeeping","Staff",1],
+  ["Zulkipli","Management","Restaurant Manager",1,"Restaurant Manager"],
+  ["I Wayan Okta Widnyana","Bar","Staff",1],["Nunung Damayanti","Kitchen","Staff",1],
+  ["Nurlaili","Cashier","Staff",1],["Muhammad Patrulwani","Waiters","Staff",1],
+  ["Pratiwi Hardiani","Spa","Supervisor",1],["Mikhawati","Cashier","Supervisor",1],
+  ["Dimas Jagat Satrio","Bar","Staff",0.9],["Hidayat","Housekeeping","Staff",0.9],
+  ["Anang Tri Handini","Waiters","Part Time",0.9],["Nurmayana","Spa","Staff",0.9],
+  ["Ade Arlin Perdana Putra","Receptionist","Staff",0.9],["Ahmad Paroza Aditya","Steward","Staff",0.9],
+  ["Abdul Aziz Hibatullah Ramadhan","Receptionist","Staff",0.9],["Rani Astuti","Kitchen","Staff",0.9],
+  ["Angga Sasmito","Housekeeping","Staff",0.9],["Sastra Wadi","Steward","Staff",0.9],
+  ["Denda Widiawati","Kitchen","Staff",0.9],
+  ["Arief Arya Hibatullah","Management","Manager",0.9,"Asst. Hotel Manager"],
+  ["Valensia Patty","Human Resource","Manager",0.9],
+  ["Yudha Bakti Dyantara","Kitchen","Head",0.9,"Head Chef"],
+  ["Sawalul Ridho","Cleaner/Porter","Staff",0.8],["Raynaldi Ramadhan","Marketing","Staff",0.8],
+  ["Prayogi Gustawan","Kitchen","Staff",0.8],["I Putu Aming Wirawan Putra","Kitchen","Staff",0.8],
+  ["Anisa Haqqi","Revenue","Manager",0.8],
+  ["Marko Fernando Kawi","Accounting","Supervisor",0.8,"Supervisor Accounting"],
+  ["Raedi Susandi","Kitchen","Staff",0.8],
+  ["Amin Sani","Housekeeping","Staff",0],["Aditya Winarta","Kitchen","Staff",0],
+  ["Lia Kastini","Butler","Staff",0],["Siszoandi","Housekeeping","Staff",0],
+  ["I Gede Yogik Saputra Pratama","Bar","Staff",0],["Abu Ali Akbar Sidik","Butler","Staff",0],
+  ["Baiq Lia Safitri Lestari","Spa","Staff",0],["Wira Satria","Waiters","Staff",0],
+  ["Sabri","Housekeeping","Supervisor",0],["Hery Cahyadi","Security","Staff",0],
+  ["Dedi Kurniawan","Housekeeping","Manager",0],
+  ["Samuel Ezra Remeeus","Marketing","Staff",0,"Content Creator"],
+  ["Elizawati","Spa","Staff",0],["Puspa Anjani","Receptionist","Supervisor",0],
+  ["Muzakar","Security","Staff",0],["I Nengah Ariana","Steward","Staff",0],
+  ["Rikianto","Kitchen","Staff",0],["Dian","Receptionist","Staff",0],
+  ["Yogi Eka Putrawan","IT Support","Staff",0],
+];
+
+/* Staff start dates (Join Date) imported from the HR attendance workbook,
+   matched to the seed roster by name. Keyed by name.trim().toLowerCase().
+   These populate the "Start date" field; the manual tenure overrides above
+   are intentionally KEPT so payouts don't change — a date only starts driving
+   tenure once its row's override is cleared (or a date is (re)entered in the
+   Staff tab, which clears the override automatically). */
+var SEED_START_DATES = {
+  "zulkifli maliki": "2024-09-15", "hapizullah": "2024-11-18", "rizal saputra": "2025-02-17",
+  "sumaini": "2025-05-08", "zulkipli": "2025-06-07", "i wayan okta widnyana": "2025-06-15",
+  "nunung damayanti": "2025-06-15", "nurlaili": "2025-06-15", "muhammad patrulwani": "2025-06-25",
+  "pratiwi hardiani": "2025-07-01", "mikhawati": "2025-05-28", "dimas jagat satrio": "2025-07-12",
+  "hidayat": "2025-07-13", "anang tri handini": "2025-07-15", "nurmayana": "2025-07-15",
+  "ade arlin perdana putra": "2025-07-18", "ahmad paroza aditya": "2025-07-21",
+  "abdul aziz hibatullah ramadhan": "2025-08-06", "rani astuti": "2025-09-03",
+  "angga sasmito": "2025-09-10", "sastra wadi": "2025-10-04", "denda widiawati": "2025-12-01",
+  "arief arya hibatullah": "2025-12-10", "valensia patty": "2025-12-10",
+  "yudha bakti dyantara": "2025-12-26", "sawalul ridho": "2026-01-06",
+  "raynaldi ramadhan": "2026-02-18", "prayogi gustawan": "2026-03-01",
+  "i putu aming wirawan putra": "2026-03-06", "anisa haqqi": "2026-04-01",
+  "marko fernando kawi": "2026-04-07", "raedi susandi": "2025-10-16", "amin sani": "2026-04-12",
+  "aditya winarta": "2026-04-12", "lia kastini": "2026-04-13", "siszoandi": "2026-04-14",
+  "i gede yogik saputra pratama": "2026-04-19", "abu ali akbar sidik": "2026-04-23",
+  "baiq lia safitri lestari": "2026-04-23", "wira satria": "2026-04-25", "sabri": "2026-05-01",
+  "hery cahyadi": "2026-05-02", "dedi kurniawan": "2026-05-04", "samuel ezra remeeus": "2026-05-04",
+  "elizawati": "2026-05-01", "puspa anjani": "2026-05-15", "muzakar": "2026-05-16",
+  "i nengah ariana": "2026-05-21", "rikianto": "2026-05-21", "dian": "2026-05-21",
+  "yogi eka putrawan": "2026-05-26",
+};
+
+/* HR Employee IDs for the seed roster (from the same workbook). Matching a
+   monthly attendance import by Employee ID is exact and unambiguous — it is
+   immune to spelling/casing differences and to two people sharing a name
+   (e.g. there are two "Sabri"; only DVN025, Housekeeping, is our staff). */
+var SEED_EMPLOYEE_IDS = {
+  "zulkifli maliki": "DVN002", "hapizullah": "DVN003", "rizal saputra": "HDI004",
+  "sumaini": "DVN006", "zulkipli": "KZN004", "i wayan okta widnyana": "KZN005",
+  "nunung damayanti": "KZN006", "nurlaili": "KZN007", "muhammad patrulwani": "KZN010",
+  "pratiwi hardiani": "RPI002", "mikhawati": "KZN003", "dimas jagat satrio": "KZN011",
+  "hidayat": "DVN009", "anang tri handini": "KZN012", "nurmayana": "RPI004",
+  "ade arlin perdana putra": "DVN010", "ahmad paroza aditya": "KZN013",
+  "abdul aziz hibatullah ramadhan": "DVN011", "rani astuti": "KZN014", "angga sasmito": "DVN013",
+  "sastra wadi": "KZN015", "denda widiawati": "KZN017", "arief arya hibatullah": "MGR003",
+  "valensia patty": "MGR004", "yudha bakti dyantara": "KZN020", "sawalul ridho": "DVN017",
+  "raynaldi ramadhan": "DVN018", "prayogi gustawan": "KZN022", "i putu aming wirawan putra": "KZN023",
+  "anisa haqqi": "MGR007", "marko fernando kawi": "MGR008", "raedi susandi": "KZN016",
+  "amin sani": "DVN019", "aditya winarta": "KZN024", "lia kastini": "DVN020", "siszoandi": "DVN022",
+  "i gede yogik saputra pratama": "KZN025", "abu ali akbar sidik": "DVN024",
+  "baiq lia safitri lestari": "RPI006", "wira satria": "KZN026", "sabri": "DVN025",
+  "hery cahyadi": "DVN026", "dedi kurniawan": "DVN028", "samuel ezra remeeus": "DVN027",
+  "elizawati": "RPI007", "puspa anjani": "DVN029", "muzakar": "DVN030", "i nengah ariana": "KZN027",
+  "rikianto": "KZN028", "dian": "DVN031", "yogi eka putrawan": "DVN032",
+};
+
+var seedStaff = function () {
+  return SEED_STAFF_RAW.map(function (row) {
+    var name = row[0], team = row[1], level = row[2], tMult = row[3], grp = row[4];
+    return { id: uid(), name: name.trim(), team: team, level: level,
+      startDate: SEED_START_DATES[norm(name)] || "", employeeId: SEED_EMPLOYEE_IDS[norm(name)] || "",
+      tenureOverride: tMult, active: true, kpiGroup: grp || "" };
+  });
+};
+
+var KPI_SEED = {
+  "Receptionist": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Guest Mentions (Google/TripAdvisor/ICC)",10],["Complaint Ratio",10],["SOP Compliance",10],["Workstation Hygiene",10],["Reporting & System Knowledge",10],["Troubleshooting & Crisis Handling",10],["Upselling Success",10]],
+  "Bar": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Guest Mentions (Google/TripAdvisor/ICC)",10],["Complaint Ratio",10],["Quality of Service",10],["Workstation Hygiene",10],["Recipe Knowledge",10],["Error Margin",5],["Upselling Success",10],["Add-on Conversion",5]],
+  "Kitchen": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Workstation & Personal Hygiene",10],["Plate Consistency",10],["Procedural Compliance",10],["Recipe Knowledge",15],["Inventory & Stockkeeping Diligence",10],["Service Speed & Accuracy",15]],
+  "Cashier": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Cash Variance",10],["Shift Closing Accuracy",10],["Void / Refund Control",10],["Billing Speed",5],["Order Accuracy",10],["Payment Handling",10],["Guest Mentions (Google/TripAdvisor/ICC)",10],["Guest Interaction",5]],
+  "Waiters": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Guest Feedback & Mentions",10],["Complaint Ratio",10],["Service Quality",10],["Service Timing",10],["Upselling Success",10],["SOP Compliance",10],["Payment & Order Accuracy",10]],
+  "Steward": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Dishwashing Speed",10],["Dishwashing Quality",10],["Dirty Dish Initiative",10],["Workstation Hygiene",10],["Kitchen Hygiene",10],["SOP Compliance",10],["Internal Handover & Coordination",10]],
+  "Security": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Incident Response Time",10],["Incident Reporting Accuracy",10],["Incident Resolution",10],["Patrol Compliance",10],["Access Control Accuracy",10],["Lost & Found Handling",10],["Communication Skill",5],["Guest Assistance",5]],
+  "Housekeeping": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Room Inspection Score",10],["Guest Feedback",10],["Re-clean / Guest Callbacks",10],["Rooms Cleaned vs Standard",10],["Zone Maintenance & Compliance",10],["Lost & Found SOP",10],["Chemical & Equipment Use",10]],
+  "Cleaner/Porter": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Back of House area maintenance",10],["Steward Assistance Feedback",10],["Team Assistance",10],["Public Area Maintenance",10],["Zone Maintenance & Compliance",10],["Lost & Found SOP",10],["Chemical & Equipment Use",10]],
+  "Butler": [["Punctuality",10],["Cooperation",10],["Grooming & Uniform",10],["Laundry Quality",15],["Turnaround Time",10],["Sorting & Item Accuracy",10],["SOP Compliance",15],["Guest Property Handling",10],["Safety & Chemical Handling",10]],
+  "Engineering": [["Punctuality",10],["Cooperation",10],["Response Time",10],["First-Time Fix Rate",10],["Work Quality",10],["PM Completion Rate",10],["PM Quality",10],["Breakdown Reduction",10],["Safety Compliance",10],["Inventory Management",10]],
+  "Spa": [["Punctuality",10],["Cooperation",10],["Guest Feedback & Reviews",10],["Treatment Consistency & Quality",10],["Complaint Rate",10],["Treatment Target Achievement",10],["Upselling Success",10],["Retail Product Sales",10],["Hygiene Compliance",10],["SOP Compliance",10]],
+  "Human Resource": [["Recruitment Speed",10],["Quality of Hire",10],["Recruitment Pipeline Readiness",5],["Performance Evaluation System",10],["Training & Skill Development",10],["Career Development & Promotions",5],["Employee Retention",10],["Employee Discipline & Conflict Resolution",10],["Employee Engagement",5],["Payroll Accuracy & Timeliness",5],["Legal Compliance",5],["HR Documentation & Systems",5],["HR Systems & SOP Development",5],["Operational Support to Managers",5]],
+  "Asst. Hotel Manager": [["Daily Operations Stability",10],["Guest Experience Oversight",10],["Reporting Accuracy & Timeliness",10],["People Leadership & Team Development",10],["Performance Management",10],["Leadership",5],["SOP Enforcement",15],["Incident Handling",5],["HR & Legal Compliance",5],["Labor Cost Control",5],["Cost Monitoring",5],["Asset Protection",10]],
+  "Restaurant Manager": [["Vendor Sourcing",10],["Team Planning of Stock",10],["Revenue Target Achievement",10],["Upselling & Average Check",10],["Review Performance",5],["Commercial Gestures Towards Guests",5],["Floor Supervision",10],["Complaint Handling",5],["Team & Discipline",5],["Training & Menu Knowledge",5],["Attendance & Punctuality",5],["Stock Accuracy",10],["Waste & Loss",5],["Equipment Maintenance",5]],
+  "Head Chef": [["Kitchen Supervision",15],["Staff Mentoring & Training",10],["Inventory Tracking",15],["Spoil & Waste",10],["Food and Beverage Quality",20],["Overall Time to Service",10],["Recipe Advancement",10],["Culinary Adaptability",10]],
+  "Supervisor Accounting": [["Monthly Close Timeliness",15],["Accuracy of Financial Records",15],["Bank Reconciliation & Cash Reporting",10],["Tax Filing Compliance (PPh / PB1)",15],["Regulatory Compliance",5],["AP / AR & Payroll Management",15],["Variance Analysis & Reporting Support",5],["Team Lead & Delegation",15],["SOP Development & Documentation",5]],
+  "Marketing Manager": [["Direct Visibility",10],["Revenue Contribution",10],["Digital Ads Performance",10],["AIO & SEO Visibility",10],["Offline Programs Efficiency",10],["Offline Campaign ROI",10],["Review & Reputation Support",10],["Brand Engagement",10],["Campaign Planning & Reporting Discipline",5],["Cross-Department Collaboration",5],["OTA Algorithm Push",5],["OTA Content Maintenance",5]],
+  "Content Creator": [["Content Production Volume",25],["Content Diversity",20],["On-Time Delivery",20],["Brief Accuracy Score",10],["Brand Consistency Score",10],["Creative Quality Score",5],["Error Rate (Grammar/Visual)",10]],
+};
+
+var seedKpiCatalog = function () {
+  var out = [];
+  Object.keys(KPI_SEED).forEach(function (group) {
+    KPI_SEED[group].forEach(function (pair) {
+      out.push({ id: uid(), group: group, name: pair[0], weight: pair[1] });
+    });
+  });
+  return out;
+};
+
+var seedAwards = function () { return [
+  { id: uid(), name: "Top Performer of the Month", weight: 3, basis: "total", kpis: [], enabled: true },
+  { id: uid(), name: "Consistency Excellence Award", weight: 1.5, basis: "kpis", kpis: ["Punctuality","Cooperation","Grooming & Uniform"], enabled: true },
+  { id: uid(), name: "Kitchen Support Champion", weight: 1, basis: "kpis", kpis: ["Dirty Dish Initiative","Inventory & Stockkeeping Diligence","Dishwashing Quality","Workstation & Personal Hygiene","Cooperation"], enabled: true },
+  { id: uid(), name: "Most Cooperative", weight: 1, basis: "kpis", kpis: ["Cooperation"], enabled: true },
+  { id: uid(), name: "Most Reliable", weight: 1, basis: "kpis", kpis: ["Cooperation","Complaint Ratio","Troubleshooting & Crisis Handling"], enabled: true },
+  { id: uid(), name: "Kanzen Upselling Champion", weight: 1, basis: "manual", kpis: [], enabled: true },
+  { id: uid(), name: "Oniro Upselling Champion", weight: 1, basis: "manual", kpis: [], enabled: true },
+  { id: uid(), name: "Hotel Upselling Champion", weight: 1, basis: "manual", kpis: [], enabled: true },
+  { id: uid(), name: "Best Grooming", weight: 1, basis: "kpis", kpis: ["Grooming & Uniform"], enabled: true },
+  { id: uid(), name: "Most Reviewed", weight: 2, basis: "kpis", kpis: ["Guest Mentions (Google/TripAdvisor/ICC)","Guest Feedback & Mentions","Guest Feedback","Guest Feedback & Reviews"], enabled: true },
+  { id: uid(), name: "Service Quality", weight: 1, basis: "kpis", kpis: ["Quality of Service","Service Quality"], enabled: true },
+  { id: uid(), name: "Best BoH Supporting Staff", weight: 1, basis: "kpis", kpis: ["Cooperation","Room Inspection Score","Laundry Quality"], enabled: true },
+  { id: uid(), name: "Best Supporting Work Quality", weight: 1, basis: "kpis", kpis: ["Cooperation","Work Quality","Breakdown Reduction"], enabled: true },
+  { id: uid(), name: "Cross-Department Champion", weight: 1, basis: "kpis", kpis: ["Cooperation","Back of House area maintenance","Patrol Compliance","Zone Maintenance & Compliance"], enabled: true },
+  { id: uid(), name: "SOP Champion", weight: 1, basis: "kpis", kpis: ["SOP Compliance","Cooperation"], enabled: true },
+  { id: uid(), name: "Proactive Maintenance", weight: 1, basis: "kpis", kpis: ["PM Completion Rate","PM Quality"], enabled: true },
+  { id: uid(), name: "Kitchen Champion", weight: 1.2, basis: "kpis", kpis: ["Plate Consistency","Procedural Compliance","Recipe Knowledge","Service Speed & Accuracy"], enabled: true },
+]; };
+
+var seedConfig = function () { return {
+  pools: ["Hotel", "SPA"],
+  teamWeights: [
+    { team: "Receptionist", weight: 2.0, pool: "Hotel" },{ team: "Bar", weight: 1.8, pool: "Hotel" },
+    { team: "Waiters", weight: 1.8, pool: "Hotel" },{ team: "Kitchen", weight: 1.8, pool: "Hotel" },
+    { team: "Cashier", weight: 1.8, pool: "Hotel" },{ team: "Housekeeping", weight: 1.6, pool: "Hotel" },
+    { team: "Management", weight: 1.5, pool: "Hotel" },{ team: "Cleaner/Porter", weight: 1.5, pool: "Hotel" },
+    { team: "Butler", weight: 1.0, pool: "Hotel" },{ team: "Security", weight: 1.0, pool: "Hotel" },
+    { team: "Engineering", weight: 1.0, pool: "Hotel" },{ team: "Spa", weight: 1.0, pool: "SPA" },
+    { team: "IT Support", weight: 1.0, pool: "Hotel" },{ team: "Accounting", weight: 0.8, pool: "Hotel" },
+    { team: "Steward", weight: 0.8, pool: "Hotel" },{ team: "Marketing", weight: 0.8, pool: "Hotel" },
+    { team: "Human Resource", weight: 0.6, pool: "Hotel" },{ team: "Revenue", weight: 0.0, pool: "Hotel" },
+  ],
+  positionShares: [
+    { level: "Management", share: 3.5 },{ level: "Manager", share: 3.0 },
+    { level: "Assistant Manager", share: 2.5 },{ level: "Restaurant Manager", share: 2.25 },
+    { level: "Supervisor", share: 1.5 },{ level: "Head", share: 1.5 },
+    { level: "Staff", share: 1.0 },{ level: "Part Time", share: 0.5 },{ level: "Daily Worker", share: 0.5 },
+  ],
+  tenureTiers: [{ min: 0, mult: 0 },{ min: 3, mult: 0.8 },{ min: 6, mult: 0.9 },{ min: 12, mult: 1.0 },{ min: 24, mult: 1.3 },{ min: 60, mult: 1.5 }],
+  perfTiers: [{ min: 50, mult: 0 },{ min: 60, mult: 0.6 },{ min: 70, mult: 0.8 },{ min: 75, mult: 0.9 },{ min: 80, mult: 1.0 },{ min: 85, mult: 1.2 },{ min: 90, mult: 1.5 },{ min: 95, mult: 2.0 }],
+  eligTiers: [{ min: 50, mult: 0 },{ min: 60, mult: 0.5 },{ min: 70, mult: 0.8 },{ min: 80, mult: 1.0 },{ min: 90, mult: 1.1 },{ min: 100, mult: 1.3 }],
+  factors: { tenure: true, position: true, team: true, performance: true, attendance: true, eligibility: true },
+  rounding: "1",
+  kpiCatalog: seedKpiCatalog(),
+  awards: seedAwards(),
+  awardSettings: { onePerPerson: true, poolMode: "undistributed", step: "1000" },
+  scoreScale: 100,
+}; };
+
+var currentMonthKey = function () {
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+};
+
+var blankMonth = function (pools, stdWorkDays) {
+  if (stdWorkDays == null) stdWorkDays = 24;
+  var scPools = {};
+  pools.forEach(function (p) { scPools[p] = 0; });
+  return { scPools: scPools, stdWorkDays: stdWorkDays, entries: {}, awardOverrides: {}, awardPoolManual: 0, locked: false };
+};
+
+var seedData = function () {
+  var config = seedConfig();
+  var months = {};
+  months[currentMonthKey()] = blankMonth(config.pools);
+  return { version: 2, config: config, staff: seedStaff(), months: months, users: [] };
+};
+
+// Merge older / partial data up to v2 without losing anything
+var migrate = function (d) {
+  var fresh = seedConfig();
+  d.version = 2;
+  d.config = d.config || fresh;
+  if (!d.config.kpiCatalog) d.config.kpiCatalog = fresh.kpiCatalog;
+  if (!d.config.awards) d.config.awards = fresh.awards;
+  if (!d.config.awardSettings) d.config.awardSettings = fresh.awardSettings;
+  (d.staff || []).forEach(function (s) { if (s.kpiGroup === undefined) s.kpiGroup = ""; });
+  Object.keys(d.months || {}).forEach(function (mk) {
+    var m = d.months[mk];
+    if (!m.awardOverrides) m.awardOverrides = {};
+    if (m.awardPoolManual === undefined) m.awardPoolManual = 0;
+    Object.keys(m.entries || {}).forEach(function (id) {
+      var e = m.entries[id];
+      if (!e.kpiScores) e.kpiScores = {};
+      if (e.award !== undefined && e.awardManual === undefined) { e.awardManual = e.award; delete e.award; }
+    });
+  });
+
+  /* --- score scale migration: old builds used a 0–1 scale (Excel style 0.1),
+         new builds use 0–100 points. Detect old data and multiply by 100. --- */
+  if (!d.config.scoreScale) {
+    var x100 = function (v) {
+      if (v === "" || v == null || isNaN(Number(v))) return v;
+      return Math.round(Number(v) * 100 * 1000) / 1000; // avoid float noise
+    };
+    (d.config.perfTiers || []).forEach(function (t) { t.min = x100(t.min); });
+    (d.config.eligTiers || []).forEach(function (t) { t.min = x100(t.min); });
+    (d.config.kpiCatalog || []).forEach(function (k) { k.weight = x100(k.weight); });
+    Object.keys(d.months || {}).forEach(function (mk) {
+      var m2 = d.months[mk];
+      Object.keys(m2.entries || {}).forEach(function (id) {
+        var e2 = m2.entries[id];
+        if (e2.score !== undefined) e2.score = x100(e2.score);
+        Object.keys(e2.kpiScores || {}).forEach(function (kn) { e2.kpiScores[kn] = x100(e2.kpiScores[kn]); });
+      });
+    });
+    d.config.scoreScale = 100;
+  }
+
+  /* --- access control: user accounts live inside the data (and its backups) --- */
+  if (!d.users) d.users = [];
+  d.users.forEach(function (u) { if (!u.groups) u.groups = []; });
+
+  /* --- one-time backfill of staff start dates from the HR roster ---
+     Fills any EMPTY startDate from SEED_START_DATES (matched by name). Runs once
+     (guarded by the flag) so a date a user later clears on purpose is not re-added.
+     Tenure overrides are left untouched, so payouts are unchanged. */
+  if (!d._startDatesSeeded) {
+    (d.staff || []).forEach(function (s) {
+      var k = norm(s.name);
+      if ((!s.startDate || !String(s.startDate).trim()) && SEED_START_DATES[k]) s.startDate = SEED_START_DATES[k];
+      if ((!s.employeeId || !String(s.employeeId).trim()) && SEED_EMPLOYEE_IDS[k]) s.employeeId = SEED_EMPLOYEE_IDS[k];
+    });
+    d._startDatesSeeded = true;
+  }
+  return d;
+};
+
+/* ================= Calculation engine (verbatim logic) ================= */
+
+var tierLookup = function (tiers, value) {
+  if (value == null || isNaN(value)) return null;
+  var sorted = tiers.filter(function (t) { return t.min != null && t.mult != null; })
+    .slice().sort(function (a, b) { return a.min - b.min; });
+  var m = null;
+  for (var i = 0; i < sorted.length; i++) {
+    var t = sorted[i];
+    if (value >= t.min) m = t.mult; else break;
+  }
+  return m == null ? 0 : m;
+};
+
+var monthsBetween = function (startDateStr, monthKey) {
+  if (!startDateStr) return null;
+  var s = new Date(startDateStr);
+  if (isNaN(s)) return null;
+  var parts = monthKey.split("-").map(Number), y = parts[0], m = parts[1];
+  var end = new Date(y, m, 0);
+  var months = (end.getFullYear() - s.getFullYear()) * 12 + (end.getMonth() - s.getMonth());
+  if (end.getDate() < s.getDate()) months -= 1;
+  return Math.max(0, months);
+};
+
+var roundTo = function (v, mode, dir) {
+  if (!isFinite(v)) return 0;
+  if (mode === "exact") return v;
+  var step = Number(mode) || 1;
+  var f = dir === "down" ? Math.floor : dir === "up" ? Math.ceil : Math.round;
+  return f(v / step) * step;
+};
+
+var staffGroup = function (s, entry) {
+  return (s.kpiGroup && s.kpiGroup.trim()) || (entry && entry.teamOverride && entry.teamOverride.trim()) || (s.team && s.team.trim()) || "";
+};
+
+var derivedScore = function (entry) {
+  var ks = (entry && entry.kpiScores) || {};
+  var vals = Object.keys(ks).map(function (k) { return ks[k]; })
+    .filter(function (v) { return v !== "" && v != null && !isNaN(Number(v)); });
+  if (vals.length) return { score: vals.reduce(function (a, v) { return a + Number(v); }, 0), fromKPI: true };
+  var s = entry ? entry.score : undefined;
+  return { score: (s === "" || s == null) ? null : Number(s), fromKPI: false };
+};
+
+var computeMonth = function (data, monthKey) {
+  var config = data.config, staff = data.staff;
+  var month = data.months[monthKey] || blankMonth(config.pools);
+  var teamMap = {}; config.teamWeights.forEach(function (t) { teamMap[norm(t.team)] = t; });
+  var posMap = {}; config.positionShares.forEach(function (p) { posMap[norm(p.level)] = p.share; });
+  var F = config.factors;
+  var warnings = [];
+
+  var rows = staff.filter(function (s) { return s.active; }).map(function (s) {
+    var e = month.entries[s.id] || {};
+    var team = (e.teamOverride || s.team || "").trim();
+    var level = (e.levelOverride || s.level || "").trim();
+    var teamRow = teamMap[norm(team)];
+    var posShare = posMap[norm(level)];
+    var pool = teamRow ? teamRow.pool : config.pools[0];
+
+    if (!teamRow) warnings.push(s.name + ': team "' + team + '" is not in the Team Weights table — excluded from distribution.');
+    if (posShare == null) warnings.push(s.name + ': level "' + level + '" is not in the Position Shares table — excluded from distribution.');
+
+    var tenureMonths = null, tenureMult;
+    if (s.tenureOverride != null && s.tenureOverride !== "") tenureMult = Number(s.tenureOverride);
+    else {
+      tenureMonths = monthsBetween(s.startDate, monthKey);
+      if (tenureMonths == null) { warnings.push(s.name + ": no start date or tenure override — tenure treated as 0."); tenureMult = 0; }
+      else tenureMult = tierLookup(config.tenureTiers, tenureMonths);
+    }
+
+    var ds = derivedScore(e), score = ds.score, fromKPI = ds.fromKPI;
+    if (score == null) warnings.push(s.name + ": no performance score this month (enter KPI scores or a total score).");
+    var perfMult = score == null ? 0 : tierLookup(config.perfTiers, score);
+    var eligMult = score == null ? 0 : tierLookup(config.eligTiers, score);
+
+    var days = (e.daysWorked === "" || e.daysWorked == null) ? null : Number(e.daysWorked);
+    var total = (e.totalDays === "" || e.totalDays == null) ? (month.stdWorkDays || 0) : Number(e.totalDays);
+    var attendance = (days == null || !total) ? (days == null ? 1 : 0) : Math.min(1.5, days / total);
+    if (days == null) warnings.push(s.name + ": days worked not entered — attendance assumed 100%.");
+
+    var valid = teamRow && posShare != null;
+    var weighted = !valid ? 0 :
+      (F.tenure ? tenureMult : 1) * (F.position ? posShare : 1) * (F.team ? teamRow.weight : 1) *
+      (F.performance ? perfMult : 1) * (F.attendance ? attendance : 1);
+    var effective = weighted * (F.eligibility ? eligMult : 1);
+
+    return {
+      staff: s, entry: e, team: team, level: level, pool: pool, valid: valid, group: staffGroup(s, e),
+      tenureMonths: tenureMonths, tenureMult: tenureMult, posShare: posShare == null ? 0 : posShare, teamWeight: teamRow ? teamRow.weight : 0,
+      score: score, fromKPI: fromKPI, perfMult: perfMult, eligMult: eligMult, days: days, total: total, attendance: attendance, weighted: weighted, effective: effective,
+      commission: Number(e.commission) || 0, awardManual: Number(e.awardManual) || 0,
+      others: Number(e.others) || 0, deduction: Number(e.deduction) || 0,
+    };
+  });
+
+  var pools = {};
+  config.pools.forEach(function (p) {
+    var pr = rows.filter(function (r) { return r.pool === p; });
+    var theo = pr.reduce(function (a, r) { return a + r.weighted; }, 0);
+    var eff = pr.reduce(function (a, r) { return a + r.effective; }, 0);
+    var sc = Number(month.scPools ? month.scPools[p] : 0) || 0;
+    var unlock = theo > 0 ? eff / theo : 0;
+    var distributable = sc * unlock;
+    pools[p] = { sc: sc, theo: theo, eff: eff, unlock: unlock, distributable: distributable, undistributed: sc - distributable,
+      shareValue: eff > 0 ? distributable / eff : 0 };
+  });
+
+  /* ----- Award engine ----- */
+  var aw = config.awardSettings;
+  var awardPool = aw.poolMode === "manual"
+    ? (Number(month.awardPoolManual) || 0)
+    : Math.max(0, Object.keys(pools).reduce(function (a, k) { return a + pools[k].undistributed; }, 0));
+
+  var rowById = {}; rows.forEach(function (r) { rowById[r.staff.id] = r; });
+  var metricFor = function (r, award) {
+    if (award.basis === "total") return r.score == null ? 0 : r.score;
+    if (award.basis === "manual") return 0;
+    var ks = r.entry.kpiScores || {};
+    var wanted = {}; award.kpis.forEach(function (k) { wanted[norm(k)] = true; });
+    var sum = 0, hit = false;
+    Object.keys(ks).forEach(function (k) {
+      var v = ks[k];
+      if (wanted[norm(k)] && v !== "" && v != null && !isNaN(Number(v))) { sum += Number(v); hit = true; }
+    });
+    return hit ? sum : 0;
+  };
+
+  var takenIds = {};
+  var awardResults = [];
+  config.awards.forEach(function (award) {
+    if (!award.enabled) { awardResults.push({ award: award, winner: null, metric: 0, amount: 0, source: "disabled" }); return; }
+    var ov = month.awardOverrides ? month.awardOverrides[award.id] : undefined;
+    var winner = null, metric = 0, source = "auto";
+    if (ov === "__skip") { source = "skipped"; }
+    else if (ov && rowById[ov]) { winner = rowById[ov]; metric = metricFor(winner, award); source = "override"; }
+    else if (award.basis !== "manual") {
+      var candidates = rows.filter(function (r) {
+        return !(aw.onePerPerson && takenIds[r.staff.id]) && metricFor(r, award) > 0;
+      });
+      candidates.sort(function (a, b) {
+        return metricFor(b, award) - metricFor(a, award) ||
+          ((b.score == null ? 0 : b.score) - (a.score == null ? 0 : a.score)) ||
+          a.staff.name.localeCompare(b.staff.name);
+      });
+      if (candidates.length) { winner = candidates[0]; metric = metricFor(winner, award); }
+    } else source = "needs-pick";
+    if (winner && aw.onePerPerson) takenIds[winner.staff.id] = true;
+    awardResults.push({ award: award, winner: winner, metric: metric, amount: 0, source: source });
+  });
+  var totalAwardWeight = awardResults.filter(function (r) { return r.winner; })
+    .reduce(function (a, r) { return a + (Number(r.award.weight) || 0); }, 0);
+  var allocated = 0;
+  awardResults.forEach(function (r) {
+    if (!r.winner || totalAwardWeight <= 0) return;
+    // round DOWN so the total can never exceed the pool
+    r.amount = roundTo((Number(r.award.weight) || 0) / totalAwardWeight * awardPool, aw.step, "down");
+    allocated += r.amount;
+  });
+  var autoAwardByStaff = {};
+  awardResults.forEach(function (r) {
+    if (r.winner && r.amount) autoAwardByStaff[r.winner.staff.id] = (autoAwardByStaff[r.winner.staff.id] || 0) + r.amount;
+  });
+
+  rows.forEach(function (r) {
+    var p = pools[r.pool];
+    r.autoAward = autoAwardByStaff[r.staff.id] || 0;
+    r.individualSC = roundTo(r.effective * (p ? p.shareValue : 0), config.rounding);
+    r.transfer = roundTo(r.individualSC + r.commission + r.autoAward + r.awardManual + r.others - r.deduction, config.rounding);
+  });
+
+  var totals = {
+    sc: rows.reduce(function (a, r) { return a + r.individualSC; }, 0),
+    commission: rows.reduce(function (a, r) { return a + r.commission; }, 0),
+    award: rows.reduce(function (a, r) { return a + r.autoAward + r.awardManual; }, 0),
+    others: rows.reduce(function (a, r) { return a + r.others; }, 0),
+    deduction: rows.reduce(function (a, r) { return a + r.deduction; }, 0),
+    transfer: rows.reduce(function (a, r) { return a + r.transfer; }, 0),
+  };
+  return { rows: rows, pools: pools, totals: totals, warnings: warnings,
+    awards: { pool: awardPool, allocated: allocated, remaining: awardPool - allocated, results: awardResults } };
+};
+
+/* ================= Formatting ================= */
+
+var fmtRp  = function (v) { return "Rp " + (Number(v) || 0).toLocaleString("id-ID", { maximumFractionDigits: 0 }); };
+var fmtRpX = function (v) { return (Number(v) || 0).toLocaleString("id-ID", { maximumFractionDigits: 2 }); };
+var fmtPct = function (v) { return ((Number(v) || 0) * 100).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "%"; };
+var fmtNum = function (v, d) { if (d == null) d = 2; return (Number(v) || 0).toLocaleString("id-ID", { maximumFractionDigits: d }); };
+var monthLabel = function (key) { var p = key.split("-").map(Number); return MONTH_NAMES[p[1] - 1] + " " + p[0]; };
+
+/* ================= Style helpers (port of the React style objects) ================= */
+
+var UNITLESS = { opacity: 1, zIndex: 1, fontWeight: 1, flexShrink: 1, flexGrow: 1, lineHeight: 1, order: 1, zoom: 1 };
+function css(o) {
+  var out = "";
+  for (var k in o) {
+    if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+    var v = o[k];
+    if (v == null) continue;
+    var prop = k.replace(/[A-Z]/g, function (m) { return "-" + m.toLowerCase(); });
+    var val = (typeof v === "number" && !UNITLESS[k]) ? v + "px" : v;
+    out += prop + ":" + val + ";";
+  }
+  return out;
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function da(o) {
+  if (!o) return "";
+  return Object.keys(o).map(function (k) { return "data-" + k + '="' + esc(o[k]) + '"'; }).join(" ");
+}
+
+var S = {
+  input: { background: C.input, border: "1px solid " + C.line, color: C.text, borderRadius: 6, padding: "5px 8px", fontSize: 13, width: "100%", fontVariantNumeric: "tabular-nums", outline: "none" },
+  btn: function (variant) {
+    variant = variant || "ghost";
+    return {
+      background: variant === "primary" ? C.teal : variant === "danger" ? "transparent" : C.panel2,
+      color: variant === "primary" ? "#08211E" : variant === "danger" ? C.red : C.text,
+      border: "1px solid " + (variant === "primary" ? C.teal : variant === "danger" ? C.red : C.line),
+      borderRadius: 7, padding: "6px 12px", fontSize: 13, cursor: "pointer", fontWeight: 600,
+    };
+  },
+  th: { textAlign: "left", padding: "7px 8px", fontSize: 10.5, letterSpacing: "0.08em", textTransform: "uppercase", color: C.mut, borderBottom: "1px solid " + C.line, whiteSpace: "nowrap", position: "sticky", top: 0, background: C.panel, zIndex: 2 },
+  td: { padding: "5px 8px", fontSize: 13, borderBottom: "1px solid " + C.line + "22", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" },
+  card: { background: C.panel, border: "1px solid " + C.line, borderRadius: 10, padding: 14 },
+  h2: { fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 15, marginBottom: 4, color: C.text },
+};
+
+function merge() {
+  var out = {};
+  for (var i = 0; i < arguments.length; i++) { var o = arguments[i]; if (o) for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) out[k] = o[k]; }
+  return out;
+}
+
+/* HTML atoms */
+/* Numeric fields render as type="text" + inputmode="decimal" on purpose:
+   type="number" inputs have no selectionStart/End API, so after every
+   full re-render the caret silently jumped to position 0 and typing
+   "10" produced "01". Text inputs keep the caret restorable, and
+   sanitizeNum() below keeps the content numeric. */
+function numHtml(o) {
+  var value = o.value, w = o.w == null ? 76 : o.w, ph = o.ph || "",
+      disabled = !!o.disabled, action = o.action || "", data = o.data || {}, focus = o.focus || "", extra = o.extra || {};
+  var st = css(merge(S.input, { width: w, textAlign: "right", opacity: disabled ? 0.5 : 1 }, extra));
+  return '<input type="text" inputmode="decimal" autocomplete="off" data-num="1"' +
+    ' placeholder="' + esc(ph) + '" ' + (disabled ? "disabled " : "") +
+    'value="' + esc(value == null ? "" : value) + '" data-action="' + action + '" ' + da(data) +
+    ' data-focus-id="' + esc(focus) + '" style="' + st + '">';
+}
+/* Keep numeric text inputs numeric: digits, one leading minus, one decimal
+   point (a typed comma becomes a point), preserving the caret position. */
+function sanitizeNum(t) {
+  var raw = t.value;
+  var clean = raw.replace(/,/g, ".").replace(/[^0-9.\-]/g, "");
+  clean = clean.replace(/(?!^)-/g, "");
+  var dot = clean.indexOf(".");
+  if (dot !== -1) clean = clean.slice(0, dot + 1) + clean.slice(dot + 1).replace(/\./g, "");
+  if (clean !== raw) {
+    var pos = null;
+    try { pos = t.selectionStart; } catch (e) {}
+    t.value = clean;
+    if (pos != null) {
+      var p = Math.max(0, Math.min(clean.length, pos - (raw.length - clean.length)));
+      try { t.setSelectionRange(p, p); } catch (e) {}
+    }
+  }
+}
+function chipHtml(label, value, tone) {
+  tone = tone || C.text;
+  return '<span style="' + css({ display: "inline-flex", alignItems: "baseline", gap: 5, background: C.input, border: "1px solid " + C.line, borderRadius: 6, padding: "3px 8px", marginRight: 6, marginBottom: 6 }) + '">' +
+    '<span style="' + css({ fontSize: 10, color: C.mut, textTransform: "uppercase", letterSpacing: "0.06em" }) + '">' + esc(label) + '</span>' +
+    '<span style="' + css({ fontSize: 13, color: tone, fontWeight: 600, fontVariantNumeric: "tabular-nums" }) + '">' + esc(value) + '</span></span>';
+}
+function toggleHtml(o) {
+  var on = !!o.on, label = o.label || "", action = o.action || "", data = o.data || {}, disabled = !!o.disabled;
+  return '<button ' + (disabled ? "disabled " : "") + 'data-action="' + action + '" ' + da(data) +
+    ' style="' + css({ display: "flex", alignItems: "center", gap: 8, background: "transparent", border: "none", cursor: "pointer", color: C.text, padding: "4px 0", fontSize: 13 }) + '">' +
+    '<span style="' + css({ width: 32, height: 18, borderRadius: 9, background: on ? C.teal : C.line, position: "relative", flexShrink: 0 }) + '">' +
+    '<span style="' + css({ position: "absolute", top: 2, left: on ? 16 : 2, width: 14, height: 14, borderRadius: 7, background: "#fff" }) + '"></span>' +
+    '</span>' + (label ? esc(label) : "") + '</button>';
+}
+function optionsHtml(list, selected) {
+  return list.map(function (o) {
+    var val = o.value, lab = o.label;
+    return '<option value="' + esc(val) + '"' + (String(val) === String(selected) ? " selected" : "") + '>' + esc(lab) + '</option>';
+  }).join("");
+}
+
+/* ================= App state ================= */
+
+var app = document.getElementById("app");
+var data = null;
+var monthKey = currentMonthKey();
+var tab = "calc";
+var expanded = null;
+var saveState = "idle";
+var showWarnings = false;
+var staffFilter = "";
+var kpiGroupSel = "";
+var saveTimer = null;
+var result = null;
+var att = null; // attendance-import modal UI state (null = closed)
+var attGen = 0; // bumped whenever the dialog opens/closes or a new file is chosen,
+                // so a slow parse that finishes late can't clobber a newer dialog/file
+
+/* ================= Access control ================= */
+
+var SESSION_KEY = "divino-sc-session";
+var currentUserId = null;
+
+/* Lightweight salted hash (djb2). This is deterrence-level protection for an
+   offline internal tool: it stops casual access, it is not bank-grade security. */
+function hashPass(p) {
+  var str = "divino::" + String(p == null ? "" : p);
+  var h = 5381;
+  for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+  return "h" + (h >>> 0).toString(36) + "." + str.length;
+}
+function me() {
+  if (!currentUserId || !data || !data.users) return null;
+  return data.users.filter(function (u) { return u.id === currentUserId; })[0] || null;
+}
+function isMaster() { var u = me(); return !!u && u.role === "master"; }
+function isLeader() { var u = me(); return !!u && u.role === "leader"; }
+function allowedTabs() {
+  if (isLeader()) return ["kpi"];
+  return ["calc", "kpi", "awards", "staff", "rules", "users", "backup"];
+}
+function rememberSession() {
+  try { if (currentUserId) sessionStorage.setItem(SESSION_KEY, currentUserId); else sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+}
+function restoreSession() {
+  try {
+    var id = sessionStorage.getItem(SESSION_KEY);
+    if (id && data.users.some(function (u) { return u.id === id; })) currentUserId = id;
+  } catch (e) {}
+}
+/* Server-less role guard: even if a hidden control is triggered somehow,
+   leaders can only perform KPI-scoring actions. */
+var LEADER_CLICKS = { "tab": 1, "logout": 1, "kpi-group-select": 1, "cloud-pull": 1 };
+var LEADER_VALUES = { "month-select": 1, "set-kpi": 1 };
+function clickAllowed(a) {
+  var u = me();
+  if (!u) return a === "login" || a === "setup-master";
+  if (u.role === "leader") return !!LEADER_CLICKS[a];
+  return true;
+}
+function valueAllowed(a) {
+  var u = me();
+  if (!u) return false;
+  if (u.role === "leader") return !!LEADER_VALUES[a];
+  return true;
+}
+
+var RULE_NEW = {
+  teamWeights: function () { return { team: "", weight: 1, pool: data.config.pools[0] }; },
+  positionShares: function () { return { level: "", share: 1 }; },
+  tenureTiers: function () { return { min: 0, mult: 1 }; },
+  perfTiers: function () { return { min: 0, mult: 1 }; },
+  eligTiers: function () { return { min: 0, mult: 1 }; },
+};
+
+/* ---- persistence ---- */
+function statusText(s) {
+  return s === "saving" ? "Saving…" : s === "saved" ? "Saved" : s === "error" ? "Save failed — export a backup" : "";
+}
+function setSaveState(s) {
+  saveState = s;
+  var n = document.getElementById("save-status");
+  if (n) { n.textContent = statusText(s); n.style.color = s === "error" ? C.red : C.mut; }
+}
+function saveNow() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); setSaveState("saved"); setTimeout(function () { setSaveState("idle"); }, 1500); }
+  catch (e) { setSaveState("error"); }
+  scheduleCloudSave();
+}
+function scheduleSave() {
+  setSaveState("saving");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 700);
+}
+function up(fn) { fn(data); render(); scheduleSave(); }
+
+/* ============================================================
+   Cloud sync (Supabase) — OPTIONAL.
+   The whole `data` object is stored as one JSON row in Supabase so the
+   team shares one dataset across devices. If config.js is empty, the app
+   runs exactly as before: offline, localStorage only.
+   Conflict model: last-write-wins on the single row. Use the ↻ button to
+   pull the latest before editing if several people use it at once.
+   ============================================================ */
+var CFG = (window.DIVINO_CONFIG || {});
+var CLOUD_TABLE = CFG.TABLE || "app_state";
+var CLOUD_ROW = CFG.ROW_ID || STORAGE_KEY;
+var cloud = null;            // Supabase client, or null when not configured
+var cloudReady = false;      // config present & client created ok
+var cloudState = "off";      // off | connecting | saving | online | error
+var cloudSaveTimer = null;
+
+function cloudConfigured() {
+  return !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY &&
+            window.supabase && window.supabase.createClient);
+}
+function initCloud() {
+  if (!cloudConfigured()) { cloudState = "off"; return; }
+  try {
+    cloud = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    cloudReady = true; cloudState = "connecting";
+  } catch (e) { cloud = null; cloudReady = false; cloudState = "error"; }
+}
+function syncText() {
+  if (!cloudConfigured()) return "";
+  return cloudState === "connecting" ? "Cloud: connecting…"
+    : cloudState === "saving" ? "Cloud: saving…"
+    : cloudState === "online" ? "Cloud ✓"
+    : cloudState === "error" ? "Cloud offline (local only)" : "";
+}
+function updateSyncBadge() {
+  var n = document.getElementById("sync-status");
+  if (!n) return;
+  n.textContent = syncText();
+  n.style.color = cloudState === "error" ? C.red : (cloudState === "online" ? C.teal : C.mut);
+}
+function cloudLoad() {
+  if (!cloudReady) return Promise.resolve(null);
+  cloudState = "connecting"; updateSyncBadge();
+  return cloud.from(CLOUD_TABLE).select("data").eq("id", CLOUD_ROW).maybeSingle()
+    .then(function (res) {
+      if (res.error) { cloudState = "error"; updateSyncBadge(); return null; }
+      cloudState = "online"; updateSyncBadge();
+      return res.data ? res.data.data : null;
+    })
+    .catch(function () { cloudState = "error"; updateSyncBadge(); return null; });
+}
+function cloudSave() {
+  if (!cloudReady) return;
+  cloudState = "saving"; updateSyncBadge();
+  cloud.from(CLOUD_TABLE)
+    .upsert({ id: CLOUD_ROW, data: data, updated_at: new Date().toISOString() })
+    .then(function (res) { cloudState = res.error ? "error" : "online"; updateSyncBadge(); })
+    .catch(function () { cloudState = "error"; updateSyncBadge(); });
+}
+function scheduleCloudSave() {
+  if (!cloudReady) return;
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer = setTimeout(cloudSave, 900);
+}
+/* Replace local `data` with the newest copy from the cloud, then re-render. */
+function pullFromCloud() {
+  if (!cloudReady) return;
+  cloudLoad().then(function (remote) {
+    if (remote) {
+      try {
+        data = migrate(remote);
+        var keys = Object.keys(data.months || {}).sort();
+        if (keys.length && !data.months[monthKey]) monthKey = keys[keys.length - 1];
+        restoreSession();
+        if (isLeader()) tab = "kpi";
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+      } catch (e) {}
+    }
+    render();
+  });
+}
+
+function setEntry(staffId, field, value) {
+  up(function (d) {
+    var m = d.months[monthKey];
+    if (!m.entries[staffId]) m.entries[staffId] = { kpiScores: {} };
+    m.entries[staffId][field] = value;
+  });
+}
+function setKpiScore(staffId, kpiName, value) {
+  up(function (d) {
+    var m = d.months[monthKey];
+    if (!m.entries[staffId]) m.entries[staffId] = { kpiScores: {} };
+    if (!m.entries[staffId].kpiScores) m.entries[staffId].kpiScores = {};
+    m.entries[staffId].kpiScores[kpiName] = value;
+  });
+}
+
+function addMonth() {
+  var keys = Object.keys(data.months).sort();
+  var last = keys[keys.length - 1];
+  var p = last.split("-").map(Number), y = p[0], m = p[1];
+  m += 1; if (m > 12) { m = 1; y += 1; }
+  var nk = y + "-" + String(m).padStart(2, "0");
+  up(function (d) { if (!d.months[nk]) d.months[nk] = blankMonth(d.config.pools, (d.months[last] && d.months[last].stdWorkDays) || 24); });
+  monthKey = nk;
+  render();
+}
+
+/* ---- export / import ---- */
+function download(filename, blob) {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+function exportJSON() {
+  download("sc-suite-backup-" + new Date().toISOString().slice(0, 10) + ".json",
+    new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+}
+function exportCSV() {
+  if (!result) return;
+  var head = ["Employee Name","Team","Level","KPI Group","Pool","Tenure Mult","Position Share","Team Weight","Score","Score Source","Perf Mult","Eligibility","Days Worked","Total Days","Attendance","Weighted Share","Effective Share","Individual SC","Commission","Award (auto)","Award (manual)","Others","Deduction","Amount To Transfer"];
+  var lines = result.rows.map(function (r) {
+    return [
+      r.staff.name, r.team, r.level, r.group, r.pool, r.tenureMult, r.posShare, r.teamWeight,
+      r.score == null ? "" : r.score, r.fromKPI ? "KPI matrix" : "manual", r.perfMult, r.eligMult, r.days == null ? "" : r.days, r.total,
+      r.attendance.toFixed(4), r.weighted.toFixed(4), r.effective.toFixed(4),
+      r.individualSC, r.commission, r.autoAward, r.awardManual, r.others, r.deduction, r.transfer,
+    ].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
+  });
+  var awardLines = result.awards.results.filter(function (r) { return r.winner; }).map(function (r) {
+    return '"AWARD: ' + r.award.name + '","' + r.winner.staff.name + '","' + r.winner.team + '","score ' + fmtNum(r.metric) + '","' + r.amount + '"';
+  });
+  var csv = "﻿" + [head.join(",")].concat(lines).concat([""]).concat(awardLines).join("\n");
+  download("service-charge-" + monthKey + ".csv", new Blob([csv], { type: "text/csv" }));
+}
+function importJSON() {
+  var ta = document.getElementById("import-text");
+  var txt = ta ? ta.value : "";
+  try {
+    var parsed = migrate(JSON.parse(txt));
+    if (!parsed.config || !parsed.staff || !parsed.months) throw new Error("bad");
+    data = parsed;
+    var keys = Object.keys(parsed.months).sort();
+    monthKey = keys[keys.length - 1];
+    if (currentUserId && !data.users.some(function (u) { return u.id === currentUserId; })) {
+      currentUserId = null; rememberSession();
+    }
+    saveNow();
+    render();
+  } catch (e) { alert("That doesn't look like a valid backup. Paste the full JSON content."); }
+}
+function importPastedStaff() {
+  var ta = document.getElementById("paste-staff");
+  var txt = ta ? ta.value : "";
+  var lines = txt.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+  var added = [];
+  lines.forEach(function (line) {
+    var parts = line.split(/\t|,|;/).map(function (p) { return p.trim(); });
+    if (!parts[0]) return;
+    added.push({
+      id: uid(), name: parts[0], team: parts[1] || "", level: parts[2] || "Staff",
+      startDate: parts[3] && /^\d{4}-\d{2}-\d{2}$/.test(parts[3]) ? parts[3] : "",
+      tenureOverride: (parts[4] !== undefined && parts[4] !== "") ? Number(parts[4]) : (parts[3] ? null : 0),
+      active: true, kpiGroup: "",
+    });
+  });
+  if (added.length) up(function (d) { d.staff.push.apply(d.staff, added); });
+}
+
+/* ============================================================
+   Monthly attendance import (offline .xlsx reader, no libraries)
+   ------------------------------------------------------------
+   Reads the HR "Attendance Report" export directly in the browser:
+   unzips with the native DecompressionStream, parses the sheet XML,
+   maps HR summary columns → each staff member's Days Worked / Total
+   Days for the chosen service month. Header-driven, because the HR
+   export shifts its summary columns between months.
+
+   Column meaning (mirrors the original workbook's Calculator):
+     Days Worked      = "Total Present Workday"
+     Total Work Days  = "Total Present Workday" + "Total Absence"
+     Attendance Ratio = Days Worked / Total Work Days   (payout factor)
+   ============================================================ */
+
+var MONTH_LC = MONTH_NAMES.map(function (m) { return m.toLowerCase(); });
+var DEPT_TEAM = {
+  "housekeeping": "Housekeeping", "front office": "Receptionist", "f&b service": "Waiters",
+  "kitchen": "Kitchen", "security": "Security", "mep": "Engineering", "engineering": "Engineering",
+  "wellness & spa": "Spa", "spa": "Spa", "butler": "Butler", "marketing": "Marketing",
+  "management": "Management", "boatman": "Management", "human resource": "Human Resource",
+  "accounting": "Accounting", "it support": "IT Support", "revenue": "Revenue",
+};
+
+/* ---- string helpers for name matching ---- */
+function nrm(s) {
+  return String(s == null ? "" : s).toLowerCase().normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+function tokset(s) { return nrm(s).split(" ").filter(Boolean).sort().join(" "); }
+function lev(a, b) {
+  if (a === b) return 0;
+  var la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 3) return 99;
+  var prev = []; for (var j = 0; j <= lb; j++) prev[j] = j;
+  for (var i = 1; i <= la; i++) {
+    var cur = [i];
+    for (j = 1; j <= lb; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1));
+    prev = cur;
+  }
+  return prev[lb];
+}
+function pad2(n) { return String(n).length < 2 ? "0" + n : String(n); }
+function monthNumFromName(name) { var i = MONTH_LC.indexOf(nrm(name)); return i >= 0 ? i + 1 : null; }
+
+/* ---- xlsx / zip primitives ---- */
+function colFromRef(ref) {
+  if (!ref) return -1; var n = 0;
+  for (var i = 0; i < ref.length; i++) { var c = ref.charCodeAt(i); if (c >= 65 && c <= 90) n = n * 26 + (c - 64); else break; }
+  return n - 1;
+}
+function excelSerialToISO(n, date1904) {
+  // 1900 date system by default; the 1904 system (Excel for Mac) is offset by 1462 days.
+  var days = Math.floor(n) + (date1904 ? 1462 : 0);
+  var ms = Date.UTC(1899, 11, 30) + days * 86400000;
+  var d = new Date(ms);
+  return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+}
+function toISO(v, date1904) {
+  if (v == null || v === "") return "";
+  if (typeof v === "number" && isFinite(v)) return excelSerialToISO(v, date1904);
+  var s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  var m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/); // dd/mm/yyyy (Indonesian)
+  if (m) { var y = m[3]; if (y.length === 2) y = "20" + y; return y + "-" + pad2(m[2]) + "-" + pad2(m[1]); }
+  return "";
+}
+function isDateCode(code) {
+  if (!code) return false;
+  var c = code.replace(/\[[^\]]*\]/g, "").replace(/"[^"]*"/g, "").replace(/\\./g, "");
+  return /[dmyhs]/i.test(c) && !/^[#0.,%\s?_\-]+$/.test(c);
+}
+function inflateRaw(u8) {
+  if (typeof DecompressionStream === "undefined")
+    return Promise.reject(new Error("This browser cannot open .xlsx files. Please use an up-to-date Chrome, Edge or Firefox."));
+  var ds = new DecompressionStream("deflate-raw");
+  var stream = new Blob([u8]).stream().pipeThrough(ds);
+  return new Response(stream).arrayBuffer().then(function (ab) { return new Uint8Array(ab); });
+}
+function unzip(buf) {
+  var u8 = new Uint8Array(buf), dv = new DataView(buf);
+  // find End Of Central Directory
+  var eocd = -1;
+  for (var i = u8.length - 22; i >= 0 && i >= u8.length - 22 - 65536; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("Not a valid .xlsx file (no ZIP directory found).");
+  var count = dv.getUint16(eocd + 10, true);
+  var cdOff = dv.getUint32(eocd + 16, true);
+  var entries = [], p = cdOff;
+  for (var e = 0; e < count; e++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    var method = dv.getUint16(p + 10, true);
+    var compSize = dv.getUint32(p + 20, true);
+    var nameLen = dv.getUint16(p + 28, true);
+    var extraLen = dv.getUint16(p + 30, true);
+    var commentLen = dv.getUint16(p + 32, true);
+    var lho = dv.getUint32(p + 42, true);
+    var name = new TextDecoder("utf-8").decode(u8.subarray(p + 46, p + 46 + nameLen));
+    entries.push({ name: name, method: method, compSize: compSize, lho: lho });
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  // resolve each entry's data offset from its local header, then inflate
+  return Promise.all(entries.map(function (en) {
+    if (dv.getUint32(en.lho, true) !== 0x04034b50) return null;
+    var lNameLen = dv.getUint16(en.lho + 26, true);
+    var lExtraLen = dv.getUint16(en.lho + 28, true);
+    var start = en.lho + 30 + lNameLen + lExtraLen;
+    var comp = u8.subarray(start, start + en.compSize);
+    if (en.method === 0) return Promise.resolve({ name: en.name, data: comp });
+    if (en.method === 8) return inflateRaw(comp).then(function (d) { return { name: en.name, data: d }; });
+    return null;
+  })).then(function (list) {
+    var out = {};
+    list.forEach(function (f) { if (f) out[f.name] = f.data; });
+    return out;
+  });
+}
+function xmlText(files, path) { return files[path] ? new TextDecoder("utf-8").decode(files[path]) : null; }
+
+function readXlsx(buf) {
+  return unzip(buf).then(function (files) {
+    var dom = new DOMParser();
+    function doc(p) { var t = xmlText(files, p); return t ? dom.parseFromString(t, "application/xml") : null; }
+    // shared strings
+    var sst = [], sdoc = doc("xl/sharedStrings.xml");
+    if (sdoc) {
+      var sis = sdoc.getElementsByTagName("si");
+      for (var i = 0; i < sis.length; i++) {
+        var ts = sis[i].getElementsByTagName("t"), str = "";
+        for (var j = 0; j < ts.length; j++) str += ts[j].textContent;
+        sst.push(str);
+      }
+    }
+    // styles → which cell-style indexes render as dates
+    var dateStyle = {}, stdoc = doc("xl/styles.xml");
+    if (stdoc) {
+      var numFmts = {}, nfs = stdoc.getElementsByTagName("numFmt");
+      for (i = 0; i < nfs.length; i++) numFmts[nfs[i].getAttribute("numFmtId")] = nfs[i].getAttribute("formatCode");
+      var builtin = { "14": 1, "15": 1, "16": 1, "17": 1, "18": 1, "19": 1, "20": 1, "21": 1, "22": 1, "27": 1, "30": 1, "36": 1, "45": 1, "46": 1, "47": 1, "50": 1, "57": 1 };
+      var cxf = stdoc.getElementsByTagName("cellXfs")[0];
+      if (cxf) {
+        var xfs = cxf.getElementsByTagName("xf");
+        for (i = 0; i < xfs.length; i++) {
+          var nid = xfs[i].getAttribute("numFmtId") || "0";
+          dateStyle[i] = !!builtin[nid] || (numFmts[nid] ? isDateCode(numFmts[nid]) : false);
+        }
+      }
+    }
+    // workbook sheet order + relationship targets
+    var relNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    var rels = {}, rdoc = doc("xl/_rels/workbook.xml.rels");
+    if (rdoc) { var rs = rdoc.getElementsByTagName("Relationship"); for (i = 0; i < rs.length; i++) rels[rs[i].getAttribute("Id")] = rs[i].getAttribute("Target"); }
+    var sheets = [], wdoc = doc("xl/workbook.xml");
+    var date1904 = false;
+    if (wdoc) {
+      var pr = wdoc.getElementsByTagName("workbookPr")[0];
+      if (pr) { var d1904 = pr.getAttribute("date1904"); date1904 = d1904 === "1" || d1904 === "true"; }
+      var shs = wdoc.getElementsByTagName("sheet");
+      for (i = 0; i < shs.length; i++) {
+        var nm = shs[i].getAttribute("name");
+        var rid = shs[i].getAttributeNS(relNS, "id") || shs[i].getAttribute("r:id");
+        var tgt = rels[rid]; if (!tgt) continue;
+        var path = tgt.charAt(0) === "/" ? tgt.slice(1) : ("xl/" + tgt);
+        var sx = doc(path); if (!sx) continue;
+        sheets.push({ name: nm, grid: parseSheetGrid(sx, sst, dateStyle, date1904), date1904: date1904 });
+      }
+    }
+    return { sheets: sheets };
+  });
+}
+function parseSheetGrid(sx, sst, dateStyle, date1904) {
+  var grid = [], rows = sx.getElementsByTagName("row");
+  for (var i = 0; i < rows.length; i++) {
+    var rEl = rows[i], rn = parseInt(rEl.getAttribute("r"), 10) || (i + 1);
+    var arr = grid[rn - 1] || (grid[rn - 1] = []);
+    var cs = rEl.getElementsByTagName("c");
+    for (var j = 0; j < cs.length; j++) {
+      var c = cs[j], col = colFromRef(c.getAttribute("r"));
+      if (col < 0) continue;
+      var t = c.getAttribute("t"), sIdx = c.getAttribute("s"), val = null;
+      if (t === "inlineStr") {
+        var is = c.getElementsByTagName("t"), s2 = "";
+        for (var k = 0; k < is.length; k++) s2 += is[k].textContent;
+        val = s2;
+      } else {
+        var vEl = c.getElementsByTagName("v")[0], raw = vEl ? vEl.textContent : null;
+        if (raw == null) val = null;
+        else if (t === "s") val = sst[parseInt(raw, 10)];
+        else if (t === "str") val = raw;
+        else if (t === "b") val = raw === "1";
+        else {
+          var num = Number(raw);
+          if (sIdx != null && dateStyle[parseInt(sIdx, 10)] && isFinite(num)) val = excelSerialToISO(num, date1904);
+          else val = isFinite(num) && raw !== "" ? num : raw;
+        }
+      }
+      arr[col] = val;
+    }
+  }
+  return grid;
+}
+
+/* ---- interpret one attendance worksheet ---- */
+function parseAttendanceSheet(sh) {
+  var g = sh.grid; if (!g || !g.length) return null;
+  var hr = -1;
+  for (var r = 0; r < Math.min(g.length, 14); r++) {
+    var row = g[r] || [];
+    for (var c = 0; c < row.length; c++) { if (nrm(row[c]) === "employee id") { hr = r; break; } }
+    if (hr >= 0) break;
+  }
+  if (hr < 0) return null;
+  var head = g[hr] || [], H = {}, order = [];
+  for (c = 0; c < head.length; c++) { var t = nrm(head[c]); if (t) { if (!(t in H)) H[t] = c; order.push({ c: c, t: t, raw: head[c] }); } }
+  function col() { for (var i = 0; i < arguments.length; i++) { var k = nrm(arguments[i]); if (k in H) return H[k]; } return -1; }
+  var nameCol = col("Name"), idCol = col("Employee ID"), deptCol = col("Department"),
+      joinCol = col("Join Date"), dateCol = col("Date"),
+      presentWDCol = col("Total Present Workday"), presentCol = col("Total Present");
+  if (nameCol < 0) return null;
+
+  function findMonth(row) { if (!row) return null; for (var i = 0; i < row.length; i++) { var idx = MONTH_LC.indexOf(nrm(row[i])); if (idx >= 0) return MONTH_NAMES[idx]; } return null; }
+  var monthName = (dateCol >= 0 && g[hr + 1] && MONTH_LC.indexOf(nrm(g[hr + 1][dateCol])) >= 0)
+    ? MONTH_NAMES[MONTH_LC.indexOf(nrm(g[hr + 1][dateCol]))]
+    : (findMonth(g[hr + 1]) || findMonth(g[hr + 2]) || findMonth([sh.name]));
+
+  var firstSum = presentCol >= 0 ? presentCol : (presentWDCol >= 0 ? presentWDCol : head.length);
+  var daysInMonth = 0, dayRow = g[hr + 2] || [], startC = dateCol >= 0 ? dateCol : 0;
+  for (c = startC; c < firstSum; c++) { var dv = Number(dayRow[c]); if (isFinite(dv) && dv >= 1 && dv <= 31 && Math.floor(dv) === dv) daysInMonth = Math.max(daysInMonth, dv); }
+  if (!daysInMonth) daysInMonth = 30;
+
+  var sumCols = order.filter(function (o) { return o.c >= firstSum; });
+  var recs = [];
+  for (r = hr + 3; r < g.length; r++) {
+    row = g[r] || [];
+    var nm = row[nameCol], id = idCol >= 0 ? row[idCol] : null;
+    if (nm == null || String(nm).trim() === "") continue;
+    if (idCol >= 0 && (id == null || String(id).trim() === "")) continue; // skip overflow / blank sub-rows
+    var sum = {};
+    sumCols.forEach(function (o) { var v = Number(row[o.c]); sum[o.t] = isFinite(v) ? v : 0; });
+    function sv() { for (var i = 0; i < arguments.length; i++) { var k = nrm(arguments[i]); if (k in sum) return sum[k]; } return 0; }
+    var presentWD = sv("Total Present Workday"), presentAll = sv("Total Present"),
+        absence = sv("Total Absence"), annual = sv("Annual Leave"), dayoffHol = sv("Total Dayoff & Holiday");
+    var paid = 0;
+    sumCols.forEach(function (o) { if (/annual leave|sick leave|^cuti/.test(o.t) && !/unpaid/.test(o.t)) paid += sum[o.t] || 0; });
+    // "Has an attendance signal": actually worked or was absent. Someone with no
+    // work and no absence (e.g. a full month of approved leave or all days off)
+    // is skipped rather than written as 0 days, which would wrongly zero their pay.
+    var hasData = presentWD > 0 || presentAll > 0 || absence > 0;
+    recs.push({
+      employeeId: id != null ? String(id).trim() : "", name: String(nm).trim(),
+      dept: deptCol >= 0 ? (row[deptCol] || "") : "", joinDate: joinCol >= 0 ? toISO(row[joinCol], sh.date1904) : "",
+      presentWorkday: presentWD, presentAll: presentAll, absence: absence, annualLeave: annual,
+      dayoffHoliday: dayoffHol, paidLeave: paid, daysInMonth: daysInMonth, hasData: hasData, sum: sum,
+    });
+  }
+  return { name: sh.name, monthName: monthName, daysInMonth: daysInMonth, recs: recs };
+}
+
+/* ---- days-worked / total-days derivations (selectable in the dialog) ---- */
+function attDaysWorked(rec, opts) {
+  switch (opts.days) {
+    case "presentAll": return rec.presentAll;
+    case "presentPlusPaid": return rec.presentWorkday + rec.paidLeave;
+    default: return rec.presentWorkday;
+  }
+}
+function attTotalDays(rec, opts) {
+  var v;
+  switch (opts.total) {
+    case "scheduled": v = rec.daysInMonth - rec.dayoffHoliday; break;
+    case "daysInMonth": v = rec.daysInMonth; break;
+    case "std": return ""; // blank → the month's Standard work days
+    default: v = rec.presentWorkday + rec.absence; // workbook definition
+  }
+  return isFinite(v) && v > 0 ? v : "";
+}
+
+/* ---- match an attendance row to a staff member ---- */
+function buildStaffIndex() {
+  // Staff that already carry an Employee ID are matched ONLY by that ID.
+  // Name / fuzzy matching is limited to the pool of not-yet-identified staff,
+  // so a same-name person from another entity can never hijack their record.
+  var byId = {}, byName = {}, byTok = {}, pool = [];
+  data.staff.forEach(function (s) {
+    if (s.employeeId && String(s.employeeId).trim()) { byId[String(s.employeeId).trim()] = s; return; }
+    pool.push(s);
+    var n = nrm(s.name); if (n) (byName[n] = byName[n] || []).push(s);
+    var tk = tokset(s.name); if (tk) (byTok[tk] = byTok[tk] || []).push(s);
+  });
+  return { byId: byId, byName: byName, byTok: byTok, pool: pool };
+}
+function matchStaff(rec, idx) {
+  if (rec.employeeId && idx.byId[rec.employeeId]) return { staff: idx.byId[rec.employeeId], method: "ID" };
+  var n = nrm(rec.name);
+  if (idx.byName[n] && idx.byName[n].length === 1) return { staff: idx.byName[n][0], method: "name" };
+  var tk = tokset(rec.name);
+  if (idx.byTok[tk] && idx.byTok[tk].length === 1) return { staff: idx.byTok[tk][0], method: "name" };
+  /* Fuzzy (typo) match — deliberately conservative because a wrong match moves
+     money: only for names long enough to be distinctive (≥5 chars), only when
+     the edit distance is small relative to the length, and only when a single
+     staff member is that close (no ties). Short names like "Dian" are never
+     fuzzy-matched, to avoid grabbing an unrelated person ("Liana"). */
+  if (n.length >= 5) {
+    var best = null, bd = 99, ties = 0;
+    idx.pool.forEach(function (s) {
+      var sn = nrm(s.name); if (Math.abs(sn.length - n.length) > 2) return;
+      var d = lev(n, sn); if (d < bd) { bd = d; best = s; ties = 1; } else if (d === bd) ties++;
+    });
+    if (best && ties === 1 && bd <= 2 && bd * 4 <= n.length) return { staff: best, method: "fuzzy" };
+  }
+  return null;
+}
+/* preview of what a sheet will do under the current options */
+function attPreview(sheet, idx) {
+  var matched = [], unmatched = [], noData = [];
+  sheet.recs.forEach(function (rec) {
+    var mt = matchStaff(rec, idx);
+    if (!mt) { unmatched.push(rec); return; }
+    if (!rec.hasData) { noData.push(rec); return; }
+    matched.push({ rec: rec, staff: mt.staff, method: mt.method });
+  });
+  return { matched: matched, unmatched: unmatched, noData: noData };
+}
+
+/* ---- file chosen → parse → move to the mapping step ---- */
+function handleAttFile(file) {
+  if (!file || !att) return;
+  var myGen = ++attGen; // this parse's identity
+  att.fileName = file.name; att.step = "parsing"; att.error = ""; render();
+  file.arrayBuffer().then(readXlsx).then(function (wbk) {
+    if (!att || attGen !== myGen) return; // dialog closed/reopened or a newer file was chosen
+    var sheets = (wbk.sheets || []).map(parseAttendanceSheet).filter(function (s) { return s && s.recs.length; });
+    if (!sheets.length) throw new Error('No attendance rows found. Make sure this is the HR "Attendance Report" export (with an "Employee ID" column).');
+    var selParts = (monthKey || currentMonthKey()).split("-");
+    var selYear = Number(selParts[0]) || Number(currentMonthKey().split("-")[0]);
+    var selMonth = Number(selParts[1]) || 1;
+    sheets.forEach(function (sh) {
+      var mnum = monthNumFromName(sh.monthName);
+      if (mnum) {
+        // Attendance is imported for a month that has already happened, so a
+        // sheet month later than the selected month means the previous year
+        // (e.g. importing December while the app is on January → last year).
+        var yr = mnum <= selMonth ? selYear : selYear - 1;
+        sh.guessKey = yr + "-" + pad2(mnum);
+        sh.target = sh.guessKey;
+      } else { sh.guessKey = null; sh.target = monthKey || currentMonthKey(); }
+      sh.include = true;
+    });
+    att.sheets = sheets; att.step = "map"; render();
+  }).catch(function (err) {
+    if (!att || attGen !== myGen) return; // stale parse — ignore
+    att.step = "error"; att.error = (err && err.message) || String(err); render();
+  });
+}
+
+/* ---- write the imported numbers into the data model ---- */
+function applyAttImport() {
+  if (!att || !att.sheets) return;
+  var opts = att.opts, idx = buildStaffIndex(), report = [], firstMonth = null;
+  att.sheets.forEach(function (sh) {
+    if (!sh.include) return;
+    var tk = sh.target, created = false;
+    if (!data.months[tk]) {
+      var keys = Object.keys(data.months).sort(), last = keys[keys.length - 1];
+      data.months[tk] = blankMonth(data.config.pools, (last && data.months[last] && data.months[last].stdWorkDays) || 24);
+      created = true;
+    }
+    var m = data.months[tk];
+    var rep = { sheet: sh.name, month: tk, created: created, locked: false, applied: 0, newStaff: 0, startDates: 0, unmatched: [], noData: [] };
+    if (m.locked) { rep.locked = true; report.push(rep); return; }
+    if (!firstMonth) firstMonth = tk;
+    sh.recs.forEach(function (rec) {
+      var mt = matchStaff(rec, idx), staff = mt && mt.staff;
+      if (!staff && opts.addUnmatched) {
+        staff = { id: uid(), name: rec.name, team: (DEPT_TEAM[nrm(rec.dept)] || ""), level: "Staff",
+          startDate: rec.joinDate || "", tenureOverride: null, active: true, kpiGroup: "", employeeId: rec.employeeId };
+        data.staff.push(staff); rep.newStaff++; idx = buildStaffIndex();
+      }
+      if (!staff) { rep.unmatched.push(rec.name); return; }
+      if (!rec.hasData) { rep.noData.push(rec.name); return; }
+      if (rec.employeeId && !staff.employeeId) staff.employeeId = rec.employeeId;
+      if (opts.updateStartDates && rec.joinDate && (!staff.startDate || !String(staff.startDate).trim())) { staff.startDate = rec.joinDate; rep.startDates++; }
+      if (!m.entries[staff.id]) m.entries[staff.id] = { kpiScores: {} };
+      var dw = attDaysWorked(rec, opts);
+      m.entries[staff.id].daysWorked = (dw == null || !isFinite(dw)) ? "" : dw;
+      m.entries[staff.id].totalDays = attTotalDays(rec, opts);
+      rep.applied++;
+    });
+    report.push(rep);
+  });
+  att.result = report; att.step = "done";
+  if (firstMonth) { monthKey = firstMonth; expanded = null; }
+  saveNow(); render();
+}
+
+/* ================= Attendance-import dialog (rendered as an overlay) ================= */
+function attSelect(action, dataAttrs, sel, list) {
+  return '<select data-action="' + action + '" ' + da(dataAttrs) + ' style="' + css(merge(S.input, { width: "auto", minWidth: 180 })) + '">' +
+    list.map(function (o) { return '<option value="' + esc(o.value) + '"' + (String(o.value) === String(sel) ? " selected" : "") + '>' + esc(o.label) + '</option>'; }).join("") + '</select>';
+}
+function attFlag(flag, label, on) {
+  return '<button data-action="att-flag" data-flag="' + flag + '" style="' + css({ display: "flex", alignItems: "center", gap: 8, background: "transparent", border: "none", cursor: "pointer", color: C.text, padding: "2px 0", fontSize: 13 }) + '">' +
+    '<span style="' + css({ width: 32, height: 18, borderRadius: 9, background: on ? C.teal : C.line, position: "relative", flexShrink: 0 }) + '">' +
+    '<span style="' + css({ position: "absolute", top: 2, left: on ? 16 : 2, width: 14, height: 14, borderRadius: 7, background: "#fff" }) + '"></span></span>' + esc(label) + '</button>';
+}
+function attNames(arr, n) {
+  n = n || 12;
+  var names = arr.map(function (x) { return esc(typeof x === "string" ? x : x.name); });
+  return names.length <= n ? names.join(", ") : names.slice(0, n).join(", ") + " … and " + (names.length - n) + " more";
+}
+function attImportHtml() {
+  if (!att || !att.open) return "";
+  var inner = "";
+  var titleRow = '<div style="' + css({ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }) + '">' +
+    '<div style="' + css(merge(S.h2, { marginBottom: 0 })) + '">Import monthly attendance</div>' +
+    '<button data-action="att-close" style="' + css(merge(S.btn(), { padding: "3px 10px" })) + '">✕ Close</button></div>';
+
+  if (att.step === "pick") {
+    inner = '<div style="' + css({ fontSize: 12.5, color: C.mut, marginBottom: 12, lineHeight: 1.5 }) + '">' +
+      'Choose the HR <b>Attendance Report</b> Excel file (<code>.xlsx</code>) — the same export you get each month. ' +
+      'Every month’s sheet uses the same layout, so you can import the same kind of file each time. ' +
+      'Days Worked, Total Days and the attendance ratio are computed automatically per staff member.</div>' +
+      '<label style="' + css(merge(S.btn("primary"), { display: "inline-block", cursor: "pointer" })) + '">Choose Excel file' +
+        '<input type="file" accept=".xlsx" data-action="att-file" style="' + css({ display: "none" }) + '"></label>';
+  } else if (att.step === "parsing") {
+    inner = '<div style="' + css({ fontSize: 13, color: C.mut, padding: "12px 0" }) + '">Reading <b>' + esc(att.fileName) + '</b> …</div>';
+  } else if (att.step === "error") {
+    inner = '<div style="' + css({ fontSize: 13, color: C.red, marginBottom: 12 }) + '">' + esc(att.error) + '</div>' +
+      '<button data-action="att-retry" style="' + css(S.btn()) + '">Choose another file</button>';
+  } else if (att.step === "map") {
+    var idx = buildStaffIndex();
+    var opts = att.opts;
+    var optPanel = '<div style="' + css(merge(S.card, { marginBottom: 12 })) + '">' +
+      '<div style="' + css({ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-end" }) + '">' +
+        '<label style="' + css({ fontSize: 11, color: C.mut }) + '">Days worked =<br>' +
+          attSelect("att-opt", { opt: "days" }, opts.days, [
+            { value: "presentWorkday", label: "Total Present Workday (recommended)" },
+            { value: "presentAll", label: "Total Present (incl. worked days off)" },
+            { value: "presentPlusPaid", label: "Present Workday + paid leave" }]) + '</label>' +
+        '<label style="' + css({ fontSize: 11, color: C.mut }) + '">Total days =<br>' +
+          attSelect("att-opt", { opt: "total" }, opts.total, [
+            { value: "presentPlusAbsence", label: "Present Workday + Absence (recommended)" },
+            { value: "scheduled", label: "Scheduled workdays (month − days off & holidays)" },
+            { value: "std", label: "Standard work days (month setting)" },
+            { value: "daysInMonth", label: "Calendar days in month" }]) + '</label>' +
+      '</div>' +
+      '<div style="' + css({ display: "flex", gap: 22, flexWrap: "wrap", marginTop: 10 }) + '">' +
+        attFlag("updateStartDates", "Fill in missing staff start dates", opts.updateStartDates) +
+        attFlag("addUnmatched", "Add unmatched people as new staff", opts.addUnmatched) +
+      '</div>' +
+      '<div style="' + css({ fontSize: 11.5, color: C.mut, marginTop: 8 }) + '">Attendance ratio = Days worked ÷ Total days (capped at 150%). The recommended settings match the original workbook.</div>' +
+    '</div>';
+
+    var monthOpts = Object.keys(data.months).sort();
+    var sheetCards = att.sheets.map(function (sh, i) {
+      var pv = attPreview(sh, idx);
+      var fuzzy = pv.matched.filter(function (mm) { return mm.method === "fuzzy"; });
+      var tOpts = monthOpts.slice();
+      if (sh.guessKey && tOpts.indexOf(sh.guessKey) < 0) tOpts.push(sh.guessKey);
+      var tList = tOpts.map(function (k) { return { value: k, label: monthLabel(k) + (data.months[k] ? (data.months[k].locked ? " 🔒 (locked)" : "") : " (create)") }; });
+      var previewLine = sh.include
+        ? '<span style="' + css({ color: C.teal }) + '">' + pv.matched.length + ' matched</span>' +
+          (pv.unmatched.length ? ' · <span style="' + css({ color: C.gold }) + '">' + pv.unmatched.length + ' unmatched</span>' : "") +
+          (pv.noData.length ? ' · <span style="' + css({ color: C.mut }) + '">' + pv.noData.length + ' no data</span>' : "")
+        : '<span style="' + css({ color: C.mut }) + '">skipped</span>';
+      var details = "";
+      if (sh.include && (pv.unmatched.length || fuzzy.length)) {
+        details = '<div style="' + css({ fontSize: 11, color: C.mut, marginTop: 6, lineHeight: 1.5 }) + '">' +
+          (fuzzy.length ? 'Fuzzy name matches (please verify): ' + fuzzy.map(function (mm) { return esc(mm.rec.name) + " → " + esc(mm.staff.name); }).join("; ") + '<br>' : "") +
+          (pv.unmatched.length ? 'Not in this tool’s roster (skipped): ' + attNames(pv.unmatched) : "") + '</div>';
+      }
+      return '<div style="' + css(merge(S.card, { marginBottom: 8, opacity: sh.include ? 1 : 0.6 })) + '">' +
+        '<div style="' + css({ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }) + '">' +
+          attFlag("sheet:" + i, "", sh.include) +
+          '<div style="' + css({ fontWeight: 600 }) + '">' + esc(sh.name) + '</div>' +
+          '<div style="' + css({ fontSize: 12, color: C.mut }) + '">' + esc(sh.monthName || "month?") + ' · ' + sh.recs.length + ' people</div>' +
+          '<div style="' + css({ marginLeft: "auto", display: "flex", gap: 8, alignItems: "center" }) + '">' +
+            '<span style="' + css({ fontSize: 11, color: C.mut }) + '">Import into</span>' +
+            attSelect("att-target", { idx: i }, sh.target, tList) +
+          '</div>' +
+        '</div>' +
+        '<div style="' + css({ fontSize: 12, marginTop: 6 }) + '">' + previewLine + '</div>' + details +
+      '</div>';
+    }).join("");
+
+    var anyInclude = att.sheets.some(function (sh) { return sh.include; });
+    inner = '<div style="' + css({ fontSize: 12, color: C.mut, marginBottom: 10 }) + '"><b>' + esc(att.fileName) + '</b> — ' + att.sheets.length + ' month sheet' + (att.sheets.length > 1 ? "s" : "") + ' detected.</div>' +
+      optPanel + sheetCards +
+      '<div style="' + css({ display: "flex", gap: 8, marginTop: 12 }) + '">' +
+        '<button data-action="att-apply"' + (anyInclude ? "" : " disabled") + ' style="' + css(merge(S.btn("primary"), { opacity: anyInclude ? 1 : 0.5 })) + '">Compute &amp; import</button>' +
+        '<button data-action="att-close" style="' + css(S.btn()) + '">Cancel</button>' +
+      '</div>';
+  } else if (att.step === "done") {
+    var rows = (att.result || []).map(function (rep) {
+      var head = '<div style="' + css({ fontWeight: 600, marginBottom: 2 }) + '">' + esc(rep.sheet) + ' → ' + esc(monthLabel(rep.month)) + (rep.created ? ' <span style="' + css({ color: C.teal, fontSize: 11 }) + '">(new month created)</span>' : "") + '</div>';
+      if (rep.locked) return '<div style="' + css({ marginBottom: 10 }) + '">' + head + '<div style="' + css({ fontSize: 12, color: C.gold }) + '">Skipped — that month is locked. Unlock it and re-import.</div></div>';
+      var bits = [rep.applied + ' staff updated'];
+      if (rep.startDates) bits.push(rep.startDates + ' start dates filled');
+      if (rep.newStaff) bits.push(rep.newStaff + ' new staff added');
+      if (rep.noData.length) bits.push(rep.noData.length + ' skipped (no data)');
+      if (rep.unmatched.length) bits.push(rep.unmatched.length + ' unmatched');
+      var line = '<div style="' + css({ fontSize: 12.5, color: C.mut }) + '">' + bits.join(" · ") + '</div>';
+      var un = rep.unmatched.length ? '<div style="' + css({ fontSize: 11, color: C.mut, marginTop: 3 }) + '">Not in roster (skipped): ' + attNames(rep.unmatched) + '</div>' : "";
+      return '<div style="' + css({ marginBottom: 10 }) + '">' + head + line + un + '</div>';
+    }).join("");
+    inner = '<div style="' + css({ fontSize: 13, color: C.teal, marginBottom: 10 }) + '">✓ Import complete. The Calculator now shows the imported Days / attendance.</div>' +
+      rows +
+      '<div style="' + css({ marginTop: 6 }) + '"><button data-action="att-close" style="' + css(S.btn("primary")) + '">Done</button></div>';
+  }
+
+  return '<div data-att-backdrop="1" style="' + css({ position: "fixed", inset: 0, background: "rgba(5,10,18,0.66)", zIndex: 50, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 16px", overflowY: "auto" }) + '">' +
+    '<div style="' + css(merge(S.card, { width: "100%", maxWidth: 720, boxShadow: "0 18px 60px rgba(0,0,0,0.5)" })) + '">' + titleRow + inner + '</div></div>';
+}
+
+/* ================= Auth screens & Users tab ================= */
+
+function authShell(inner) {
+  return '<div style="' + css({ minHeight: "100vh", background: C.bg, color: C.text, fontFamily: "'Segoe UI', system-ui, sans-serif", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }) + '">' +
+    '<div style="' + css({ width: "100%", maxWidth: 420 }) + '">' +
+      '<div style="' + css({ textAlign: "center", marginBottom: 18 }) + '">' +
+        '<h1 style="' + css({ fontFamily: "Georgia, \'Times New Roman\', serif", fontSize: 24, fontWeight: 400, margin: 0 }) + '">Service Charge &amp; KPI Suite</h1>' +
+        '<div style="' + css({ fontSize: 11, color: C.terra, letterSpacing: "0.16em", textTransform: "uppercase", marginTop: 4 }) + '">Divino Gili Air</div>' +
+      '</div>' + inner + '</div></div>';
+}
+
+function fieldHtml(id, label, type, ph) {
+  return '<label style="' + css({ display: "block", fontSize: 11, color: C.mut, marginBottom: 10 }) + '">' + esc(label) + '<br>' +
+    '<input id="' + id + '" type="' + type + '" placeholder="' + esc(ph || "") + '" autocomplete="off" style="' + css(merge(S.input, { marginTop: 3, padding: "8px 10px", fontSize: 14 })) + '"></label>';
+}
+
+function setupHtml() {
+  return authShell(
+    '<div style="' + css(S.card) + '">' +
+      '<div style="' + css(S.h2) + '">First-time setup — create the Master account</div>' +
+      '<div style="' + css({ fontSize: 12, color: C.mut, marginBottom: 12 }) + '">The Master account can see and change everything, and manages Team Leader accounts. This login is basic offline protection for shared computers, not bank-grade security — keep backups of your data.</div>' +
+      fieldHtml("setup-name", "Your name", "text", "e.g. Arief") +
+      fieldHtml("setup-pass", "Password (min 4 characters)", "password", "") +
+      fieldHtml("setup-pass2", "Repeat password", "password", "") +
+      '<div id="setup-err" style="' + css({ fontSize: 12, color: C.red, minHeight: 16, marginBottom: 8 }) + '"></div>' +
+      '<button id="setup-btn" data-action="setup-master" style="' + css(merge(S.btn("primary"), { width: "100%", padding: "9px 12px", fontSize: 14 })) + '">Create Master account</button>' +
+    '</div>');
+}
+
+function loginHtml() {
+  var opts = data.users.map(function (u) {
+    return '<option value="' + esc(u.id) + '">' + esc(u.name) + " — " + (u.role === "master" ? "Master" : "Team Leader") + '</option>';
+  }).join("");
+  return authShell(
+    '<div style="' + css(S.card) + '">' +
+      '<div style="' + css(S.h2) + '">Sign in</div>' +
+      '<label style="' + css({ display: "block", fontSize: 11, color: C.mut, marginBottom: 10 }) + '">Account<br>' +
+        '<select id="login-user" style="' + css(merge(S.input, { marginTop: 3, padding: "8px 10px", fontSize: 14 })) + '">' + opts + '</select></label>' +
+      fieldHtml("login-pass", "Password", "password", "") +
+      '<div id="login-err" style="' + css({ fontSize: 12, color: C.red, minHeight: 16, marginBottom: 8 }) + '"></div>' +
+      '<button id="login-btn" data-action="login" style="' + css(merge(S.btn("primary"), { width: "100%", padding: "9px 12px", fontSize: 14 })) + '">Sign in</button>' +
+    '</div>');
+}
+
+function usersHtml() {
+  var kpiGroups = [];
+  data.config.kpiCatalog.forEach(function (k) { if (kpiGroups.indexOf(k.group) < 0) kpiGroups.push(k.group); });
+  kpiGroups.sort(function (a, b) { return a.localeCompare(b); });
+
+  var rows = data.users.map(function (u) {
+    var groupChips = "";
+    if (u.role === "leader") {
+      groupChips = kpiGroups.map(function (g) {
+        var on = (u.groups || []).some(function (x) { return norm(x) === norm(g); });
+        return '<button data-action="user-group-toggle" data-id="' + u.id + '" data-group="' + esc(g) + '" style="' + css({
+          background: on ? C.teal : C.input, color: on ? "#08211E" : C.mut,
+          border: "1px solid " + (on ? C.teal : C.line), borderRadius: 12,
+          padding: "2px 9px", fontSize: 11, cursor: "pointer", margin: "0 4px 4px 0", fontWeight: on ? 700 : 400,
+        }) + '">' + esc(g) + '</button>';
+      }).join("");
+      groupChips = '<div style="' + css({ maxWidth: 520 }) + '">' + groupChips + '</div>';
+    } else {
+      groupChips = '<span style="' + css({ fontSize: 12, color: C.mut }) + '">Full access</span>';
+    }
+    return '<tr>' +
+      '<td style="' + css(S.td) + '"><input value="' + esc(u.name) + '" data-action="user-name" data-id="' + u.id + '" data-focus-id="username:' + u.id + '" style="' + css(merge(S.input, { width: 160 })) + '">' +
+        (u.id === currentUserId ? ' <span style="' + css({ fontSize: 10, color: C.teal }) + '">(you)</span>' : "") + '</td>' +
+      '<td style="' + css(S.td) + '">' + (u.role === "master" ? '<span style="' + css({ color: C.gold, fontWeight: 600 }) + '">Master</span>' : "Team Leader") + '</td>' +
+      '<td style="' + css(merge(S.td, { whiteSpace: "normal" })) + '">' + groupChips + '</td>' +
+      '<td style="' + css(S.td) + '"><button data-action="user-resetpass" data-id="' + u.id + '" style="' + css(merge(S.btn(), { padding: "3px 10px", fontSize: 12 })) + '">Reset password</button></td>' +
+      '<td style="' + css(S.td) + '"><button data-action="user-delete" data-id="' + u.id + '" ' + (u.id === currentUserId ? "disabled " : "") + 'style="' + css(merge(S.btn("danger"), { padding: "3px 10px", fontSize: 12, opacity: u.id === currentUserId ? 0.4 : 1 })) + '">Delete</button></td>' +
+    '</tr>';
+  }).join("");
+
+  return '<div style="' + css({ maxWidth: 900 }) + '">' +
+    '<div style="' + css(merge(S.card, { marginBottom: 14 })) + '">' +
+      '<div style="' + css(S.h2) + '">User accounts</div>' +
+      '<div style="' + css({ fontSize: 12, color: C.mut, marginBottom: 10 }) + '">Team Leaders can only open the KPI Scores tab, and only for the teams ticked below — they never see service charge amounts, awards, staff data, or rules. Accounts are included in JSON backups.</div>' +
+      '<div style="' + css({ overflowX: "auto" }) + '"><table style="' + css({ borderCollapse: "collapse", width: "100%" }) + '">' +
+        '<thead><tr><th style="' + css(merge(S.th, { position: "static" })) + '">Name</th><th style="' + css(merge(S.th, { position: "static" })) + '">Role</th><th style="' + css(merge(S.th, { position: "static" })) + '">Teams they can score</th><th style="' + css(merge(S.th, { position: "static" })) + '"></th><th style="' + css(merge(S.th, { position: "static" })) + '"></th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div></div>' +
+    '<div style="' + css(S.card) + '">' +
+      '<div style="' + css(S.h2) + '">Add an account</div>' +
+      '<div style="' + css({ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-end" }) + '">' +
+        '<label style="' + css({ fontSize: 11, color: C.mut }) + '">Name<br><input id="newuser-name" autocomplete="off" style="' + css(merge(S.input, { width: 170, marginTop: 3 })) + '"></label>' +
+        '<label style="' + css({ fontSize: 11, color: C.mut }) + '">Password<br><input id="newuser-pass" type="password" autocomplete="new-password" style="' + css(merge(S.input, { width: 150, marginTop: 3 })) + '"></label>' +
+        '<label style="' + css({ fontSize: 11, color: C.mut }) + '">Role<br><select id="newuser-role" style="' + css(merge(S.input, { width: 140, marginTop: 3 })) + '"><option value="leader">Team Leader</option><option value="master">Master</option></select></label>' +
+        '<button id="newuser-btn" data-action="user-add" style="' + css(S.btn("primary")) + '">Add account</button>' +
+      '</div>' +
+      '<div id="newuser-err" style="' + css({ fontSize: 12, color: C.red, minHeight: 16, marginTop: 6 }) + '"></div>' +
+      '<div style="' + css({ fontSize: 11.5, color: C.mut }) + '">After adding a Team Leader, tick the teams they are allowed to score in the table above.</div>' +
+    '</div></div>';
+}
+
+/* ================= Rendering ================= */
+
+function tabsHtml() {
+  var all = [["calc","Calculator"],["kpi","KPI Scores"],["awards","Awards"],["staff","Staff"],["rules","Rules"],["users","Users"],["backup","Backup"]];
+  var allowed = allowedTabs();
+  var tabs = all.filter(function (t) { return allowed.indexOf(t[0]) >= 0; });
+  var items = tabs.map(function (t) {
+    var k = t[0], l = t[1];
+    return '<button data-action="tab" data-tab="' + k + '" style="' + css({
+      background: "transparent", border: "none", cursor: "pointer", padding: "9px 14px",
+      fontSize: 14, fontWeight: tab === k ? 700 : 500, color: tab === k ? C.text : C.mut,
+      borderBottom: "2px solid " + (tab === k ? C.terra : "transparent"),
+    }) + '">' + l + '</button>';
+  }).join("");
+  var u = me();
+  var userBadge = u ? '<span style="' + css({ fontSize: 12, color: C.mut }) + '">' + esc(u.name) +
+    ' · <span style="' + css({ color: u.role === "master" ? C.gold : C.teal }) + '">' + (u.role === "master" ? "Master" : "Team Leader") + '</span></span>' +
+    '<button data-action="logout" style="' + css(merge(S.btn(), { padding: "3px 10px", fontSize: 12 })) + '">Logout</button>' : "";
+  return '<div style="' + css({ display: "flex", gap: 2, borderBottom: "1px solid " + C.line, marginBottom: 16, flexWrap: "wrap", alignItems: "center" }) + '">' +
+    items + '<div style="' + css({ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10, paddingRight: 4 }) + '">' +
+    userBadge +
+    (cloudConfigured()
+      ? '<button data-action="cloud-pull" title="Refresh from cloud" style="' + css(merge(S.btn(), { padding: "3px 9px", fontSize: 13, lineHeight: 1 })) + '">↻</button>' +
+        '<div id="sync-status" style="' + css({ fontSize: 12, color: cloudState === "error" ? C.red : (cloudState === "online" ? C.teal : C.mut) }) + '">' + syncText() + '</div>'
+      : "") +
+    '<div id="save-status" style="' + css({ fontSize: 12, color: saveState === "error" ? C.red : C.mut }) + '">' + statusText(saveState) + '</div></div></div>';
+}
+
+function monthBarHtml() {
+  var monthKeys = Object.keys(data.months).sort();
+  var month = data.months[monthKey];
+  var locked = month && month.locked;
+  var opts = monthKeys.map(function (k) {
+    return '<option value="' + k + '"' + (k === monthKey ? " selected" : "") + '>' + esc(monthLabel(k)) + (data.months[k].locked ? " 🔒" : "") + '</option>';
+  }).join("");
+  var monthSelect = '<select data-action="month-select" data-focus-id="monthsel" style="' + css(merge(S.input, { width: 170, fontSize: 14 })) + '">' + opts + '</select>';
+  if (isLeader()) {
+    return '<div style="' + css({ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginBottom: 14 }) + '">' + monthSelect +
+      '<span style="' + css({ fontSize: 12, color: C.mut }) + '">Choose the service month, then score your team below.</span></div>';
+  }
+  return '<div style="' + css({ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginBottom: 14 }) + '">' +
+    monthSelect +
+    '<button data-action="add-month" style="' + css(S.btn()) + '">+ New month</button>' +
+    '<span style="' + css({ fontSize: 12, color: C.mut }) + '">Standard work days</span>' +
+    numHtml({ value: month.stdWorkDays, w: 60, disabled: locked, action: "std-workdays", focus: "stdworkdays" }) +
+    '<div style="' + css({ marginLeft: "auto", display: "flex", gap: 8 }) + '">' +
+      '<button data-action="att-open" style="' + css(S.btn()) + '">⬆ Import attendance</button>' +
+      '<button data-action="lock-toggle" style="' + css(S.btn()) + '">' + (locked ? "🔒 Unlock month" : "Lock month") + '</button>' +
+      '<button data-action="export-csv" style="' + css(S.btn("primary")) + '">Export CSV</button>' +
+    '</div></div>';
+}
+
+function lockedBannerHtml() {
+  var month = data.months[monthKey];
+  if (!month || !month.locked) return "";
+  return '<div style="' + css({ background: C.gold + "18", border: "1px solid " + C.gold + "55", color: C.gold, borderRadius: 8, padding: "8px 12px", fontSize: 13, marginBottom: 12 }) + '">This month is locked so the payout stays reproducible. Unlock to edit.</div>';
+}
+
+function poolCardHtml(name, p) {
+  var month = data.months[monthKey];
+  var locked = month.locked;
+  var pct = p.sc > 0 ? p.distributable / p.sc : 0;
+  var scVal = (month.scPools && month.scPools[name] != null) ? month.scPools[name] : 0;
+  return '<div style="' + css(merge(S.card, { flex: "1 1 300px", minWidth: 280 })) + '">' +
+    '<div style="' + css({ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }) + '">' +
+      '<div style="' + css({ fontFamily: "Georgia, serif", fontSize: 16 }) + '">' + esc(name) + ' pool</div>' +
+      '<div style="' + css({ fontSize: 12, color: C.mut }) + '">unlock <b style="' + css({ color: C.teal }) + '">' + fmtPct(p.unlock) + '</b></div>' +
+    '</div>' +
+    '<div style="' + css({ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }) + '">' +
+      '<span style="' + css({ fontSize: 11, color: C.mut, textTransform: "uppercase", letterSpacing: "0.06em" }) + '">Total SC</span>' +
+      numHtml({ value: scVal, w: 130, disabled: locked, action: "set-scpool", data: { pool: name }, focus: "scpool:" + name }) +
+    '</div>' +
+    '<div style="' + css({ height: 10, borderRadius: 5, background: C.input, overflow: "hidden", border: "1px solid " + C.line, marginBottom: 8 }) + '">' +
+      '<div style="' + css({ height: "100%", width: Math.min(100, pct * 100) + "%", background: "linear-gradient(90deg, " + C.tealDim + ", " + C.teal + ")" }) + '"></div>' +
+    '</div>' +
+    '<div style="' + css({ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 12 }) + '">' +
+      '<span style="' + css({ color: C.teal }) + '">Distributable <b>' + fmtRp(p.distributable) + '</b></span>' +
+      '<span style="' + css({ color: C.terra }) + '">Undistributed <b>' + fmtRp(p.undistributed) + '</b></span>' +
+      '<span style="' + css({ color: C.mut }) + '">Share value <b style="' + css({ color: C.text }) + '">' + fmtRpX(p.shareValue) + '</b></span>' +
+    '</div>' +
+    '<div style="' + css({ marginTop: 6, fontSize: 11, color: C.mut }) + '">Shares: ' + fmtNum(p.eff) + ' effective / ' + fmtNum(p.theo) + ' theoretical</div>' +
+  '</div>';
+}
+
+function calcHtml() {
+  var cfg = data.config;
+  var month = data.months[monthKey];
+  var locked = month.locked;
+
+  var poolCards = cfg.pools.map(function (p) { return result.pools[p] ? poolCardHtml(p, result.pools[p]) : ""; }).join("");
+
+  var warnHtml = "";
+  if (result.warnings.length > 0) {
+    var list = "";
+    if (showWarnings) {
+      list = '<div style="' + css(merge(S.card, { borderColor: C.gold + "44", marginTop: 8, maxHeight: 180, overflowY: "auto", padding: 12 })) + '">' +
+        result.warnings.map(function (w) { return '<div style="' + css({ fontSize: 12.5, color: C.mut, padding: "3px 0" }) + '">• ' + esc(w) + '</div>'; }).join("") + '</div>';
+    }
+    warnHtml = '<div style="' + css({ marginBottom: 12 }) + '">' +
+      '<button data-action="warnings-toggle" style="' + css(merge(S.btn(), { borderColor: C.gold + "66", color: C.gold })) + '">⚠ ' +
+      result.warnings.length + ' check' + (result.warnings.length > 1 ? "s" : "") + ' need attention ' + (showWarnings ? "▲" : "▼") + '</button>' + list + '</div>';
+  }
+
+  var body = result.rows.map(function (r) {
+    var extras = r.commission + r.others - r.deduction;
+    var awardTotal = r.autoAward + r.awardManual;
+    var isOpen = expanded === r.staff.id;
+
+    var scoreCell = r.fromKPI
+      ? '<span title="Derived from the KPI Scores tab" style="' + css({ display: "inline-flex", alignItems: "center", gap: 5 }) + '">' +
+          '<span style="' + css({ fontSize: 9, background: C.teal + "22", color: C.teal, border: "1px solid " + C.teal + "55", borderRadius: 4, padding: "1px 4px" }) + '">KPI</span>' +
+          '<b>' + fmtNum(r.score) + '</b></span>'
+      : numHtml({ value: r.entry.score == null ? "" : r.entry.score, w: 70, disabled: locked, action: "set-score", data: { staff: r.staff.id }, focus: "score:" + r.staff.id,
+          ph: "0\u2013100", extra: { borderColor: r.score == null ? C.gold + "88" : C.line } });
+
+    var daysCell = '<span style="' + css({ display: "inline-flex", gap: 4, alignItems: "center" }) + '">' +
+      numHtml({ value: r.entry.daysWorked == null ? "" : r.entry.daysWorked, w: 52, disabled: locked, action: "set-entry", data: { staff: r.staff.id, field: "daysWorked" }, focus: "entry:" + r.staff.id + ":daysWorked", ph: "—" }) +
+      '<span style="' + css({ color: C.mut, fontSize: 11 }) + '">/ ' + r.total + '</span></span>';
+
+    var mainRow = '<tr style="' + css({ background: isOpen ? C.panel2 : "transparent", opacity: r.valid ? 1 : 0.55 }) + '">' +
+      '<td style="' + css(merge(S.td, { fontWeight: 600 })) + '">' + esc(r.staff.name) + '</td>' +
+      '<td style="' + css(merge(S.td, { color: C.mut, fontSize: 12 })) + '">' + esc(r.team) + ' · ' + esc(r.level) +
+        ((r.entry.teamOverride || r.entry.levelOverride) ? ' <span style="' + css({ color: C.gold }) + '">*</span>' : "") +
+        ' <span style="' + css({ marginLeft: 6, fontSize: 10, color: r.pool === "SPA" ? C.terra : C.teal }) + '">' + esc(r.pool) + '</span></td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right" })) + '">' + scoreCell + '</td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right" })) + '">' + daysCell + '</td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right", color: C.mut })) + '">' + fmtNum(r.effective) + '</td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right", color: C.teal, fontWeight: 600 })) + '">' + fmtRp(r.individualSC) + '</td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right", color: awardTotal ? C.gold : C.mut })) + '">' + (awardTotal ? fmtRp(awardTotal) : "—") + '</td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right", color: extras < 0 ? C.red : C.mut })) + '">' + (extras ? fmtRp(extras) : "—") + '</td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right", fontWeight: 700 })) + '">' + fmtRp(r.transfer) + '</td>' +
+      '<td style="' + css(S.td) + '"><button data-action="toggle-expand" data-staff="' + r.staff.id + '" style="' + css({ background: "transparent", border: "none", color: C.mut, cursor: "pointer", fontSize: 13 }) + '">' + (isOpen ? "▲" : "▼") + '</button></td>' +
+    '</tr>';
+
+    var expandRow = "";
+    if (isOpen) {
+      var chips = chipHtml("Tenure", "×" + fmtNum(r.tenureMult)) +
+        chipHtml("Position", "×" + fmtNum(r.posShare)) +
+        chipHtml("Team wt", "×" + fmtNum(r.teamWeight)) +
+        chipHtml("Performance", "×" + fmtNum(r.perfMult)) +
+        chipHtml("Attendance", fmtPct(r.attendance)) +
+        chipHtml("Eligibility", "×" + fmtNum(r.eligMult), r.eligMult === 0 ? C.red : C.text) +
+        chipHtml("Weighted", fmtNum(r.weighted), C.teal) +
+        (r.autoAward > 0 ? chipHtml("Awards won", fmtRp(r.autoAward), C.gold) : "");
+
+      var extraFields = [["commission","Commission"],["awardManual","Award (manual extra)"],["others","Others"],["deduction","Deduction"]].map(function (ff) {
+        var f = ff[0], l = ff[1];
+        return '<label style="' + css({ fontSize: 11, color: C.mut }) + '">' + l + '<br>' +
+          numHtml({ value: r.entry[f], w: 110, disabled: locked, action: "set-entry", data: { staff: r.staff.id, field: f }, focus: "entry:" + r.staff.id + ":" + f }) + '</label>';
+      }).join("");
+
+      expandRow = '<tr style="' + css({ background: C.panel2 }) + '"><td colspan="10" style="' + css({ padding: "10px 14px", borderBottom: "1px solid " + C.line }) + '">' +
+        '<div style="' + css({ marginBottom: 8 }) + '">' + chips + '</div>' +
+        '<div style="' + css({ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "flex-end" }) + '">' +
+          extraFields +
+          '<label style="' + css({ fontSize: 11, color: C.mut }) + '">Total days (override)<br>' +
+            numHtml({ value: r.entry.totalDays, w: 80, disabled: locked, ph: String(month.stdWorkDays), action: "set-entry", data: { staff: r.staff.id, field: "totalDays" }, focus: "entry:" + r.staff.id + ":totalDays" }) + '</label>' +
+          '<label style="' + css({ fontSize: 11, color: C.mut }) + '">Team this month<br>' +
+            '<input list="teams" ' + (locked ? "disabled " : "") + 'value="' + esc(r.entry.teamOverride == null ? "" : r.entry.teamOverride) + '" placeholder="' + esc(r.staff.team) + '" data-action="set-entry" data-staff="' + r.staff.id + '" data-field="teamOverride" data-focus-id="entry:' + r.staff.id + ':teamOverride" style="' + css(merge(S.input, { width: 140 })) + '"></label>' +
+          '<label style="' + css({ fontSize: 11, color: C.mut }) + '">Level this month<br>' +
+            '<input list="levels" ' + (locked ? "disabled " : "") + 'value="' + esc(r.entry.levelOverride == null ? "" : r.entry.levelOverride) + '" placeholder="' + esc(r.staff.level) + '" data-action="set-entry" data-staff="' + r.staff.id + '" data-field="levelOverride" data-focus-id="entry:' + r.staff.id + ':levelOverride" style="' + css(merge(S.input, { width: 140 })) + '"></label>' +
+        '</div></td></tr>';
+    }
+    return mainRow + expandRow;
+  }).join("");
+
+  var foot = '<tr style="' + css({ background: C.panel2, fontWeight: 700 }) + '">' +
+    '<td style="' + css(merge(S.td, { borderTop: "1px solid " + C.line })) + '" colspan="5">Totals — ' + result.rows.length + ' staff</td>' +
+    '<td style="' + css(merge(S.td, { textAlign: "right", color: C.teal, borderTop: "1px solid " + C.line })) + '">' + fmtRp(result.totals.sc) + '</td>' +
+    '<td style="' + css(merge(S.td, { textAlign: "right", color: C.gold, borderTop: "1px solid " + C.line })) + '">' + fmtRp(result.totals.award) + '</td>' +
+    '<td style="' + css(merge(S.td, { textAlign: "right", borderTop: "1px solid " + C.line })) + '">' + fmtRp(result.totals.commission + result.totals.others - result.totals.deduction) + '</td>' +
+    '<td style="' + css(merge(S.td, { textAlign: "right", borderTop: "1px solid " + C.line })) + '">' + fmtRp(result.totals.transfer) + '</td>' +
+    '<td style="' + css({ borderTop: "1px solid " + C.line }) + '"></td></tr>';
+
+  var thc = function (extra) { return css(merge(S.th, extra || {})); };
+  var thead = '<tr>' +
+    '<th style="' + thc() + '">Employee</th><th style="' + thc() + '">Team / Level</th>' +
+    '<th style="' + thc({ textAlign: "right" }) + '">Score</th>' +
+    '<th style="' + thc({ textAlign: "right" }) + '">Days</th>' +
+    '<th style="' + thc({ textAlign: "right" }) + '">Eff. share</th>' +
+    '<th style="' + thc({ textAlign: "right" }) + '">Service charge</th>' +
+    '<th style="' + thc({ textAlign: "right" }) + '">Award</th>' +
+    '<th style="' + thc({ textAlign: "right" }) + '">Extras (net)</th>' +
+    '<th style="' + thc({ textAlign: "right" }) + '">To transfer</th>' +
+    '<th style="' + thc() + '"></th></tr>';
+
+  return monthBarHtml() + lockedBannerHtml() +
+    '<div style="' + css({ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }) + '">' + poolCards + '</div>' +
+    warnHtml +
+    '<div style="' + css({ background: C.panel, border: "1px solid " + C.line, borderRadius: 10, overflow: "hidden" }) + '">' +
+      '<div style="' + css({ overflowX: "auto", maxHeight: 560, overflowY: "auto" }) + '">' +
+        '<table style="' + css({ borderCollapse: "collapse", width: "100%", minWidth: 940 }) + '"><thead>' + thead + '</thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table>' +
+      '</div></div>';
+}
+
+function kpiHtml() {
+  var cfg = data.config;
+  var month = data.months[monthKey];
+  var locked = month.locked;
+  var groups = []; cfg.kpiCatalog.forEach(function (k) { if (groups.indexOf(k.group) < 0) groups.push(k.group); });
+  var rowsAll = result ? result.rows : [];
+  var groupOf = function (r) {
+    var g = r.group;
+    var match = groups.filter(function (x) { return norm(x) === norm(g); })[0];
+    return match || g;
+  };
+  var groupsWithStaff = []; rowsAll.forEach(function (r) { var g = groupOf(r); if (groupsWithStaff.indexOf(g) < 0) groupsWithStaff.push(g); });
+  var allGroups = groups.concat(groupsWithStaff).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).sort(function (a, b) { return a.localeCompare(b); });
+  if (isLeader()) {
+    var myGroups = (me().groups || []);
+    allGroups = allGroups.filter(function (g) { return myGroups.some(function (x) { return norm(x) === norm(g); }); });
+    if (allGroups.length === 0) {
+      return monthBarHtml() +
+        '<div style="' + css(merge(S.card, { color: C.mut, fontSize: 13 })) + '">No teams have been assigned to your account yet. Ask the Master user to tick your teams on the Users tab.</div>';
+    }
+  }
+  var withStaffFirst = allGroups.filter(function (g) { return groupsWithStaff.some(function (x) { return norm(x) === norm(g); }); });
+  var sel = (kpiGroupSel && allGroups.indexOf(kpiGroupSel) >= 0) ? kpiGroupSel : (withStaffFirst[0] || allGroups[0] || "");
+  var kpis = cfg.kpiCatalog.filter(function (k) { return norm(k.group) === norm(sel); });
+  var staffRows = rowsAll.filter(function (r) { return norm(groupOf(r)) === norm(sel); });
+  var maxTotal = kpis.reduce(function (a, k) { return a + (Number(k.weight) || 0); }, 0);
+
+  var groupBtns = allGroups.map(function (g) {
+    var isSel = norm(g) === norm(sel);
+    var has = groupsWithStaff.some(function (x) { return norm(x) === norm(g); });
+    return '<button data-action="kpi-group-select" data-group="' + esc(g) + '" style="' + css(merge(S.btn(), {
+      padding: "5px 10px", fontSize: 12,
+      background: isSel ? C.terra : C.panel2,
+      borderColor: isSel ? C.terra : C.line,
+      color: isSel ? "#20120B" : (has ? C.text : C.mut),
+    })) + '">' + esc(g) + '</button>';
+  }).join("");
+
+  var tableHtml;
+  if (kpis.length === 0) {
+    tableHtml = '<div style="' + css(merge(S.card, { color: C.mut, fontSize: 13 })) + '">No KPI set defined for "' + esc(sel) + '" yet. Add indicators below, or these staff can keep using a manual total score in the Calculator.</div>';
+  } else if (staffRows.length === 0) {
+    tableHtml = '<div style="' + css(merge(S.card, { color: C.mut, fontSize: 13 })) + '">No active staff currently mapped to this KPI group. Assign staff on the Staff tab (KPI group column).</div>';
+  } else {
+    var head = '<tr><th style="' + css(merge(S.th, { position: "sticky", left: 0, zIndex: 3 })) + '">Employee</th>' +
+      kpis.map(function (k) {
+        return '<th style="' + css(merge(S.th, { textAlign: "right", whiteSpace: "normal", minWidth: 86, maxWidth: 120, fontSize: 9.5 })) + '">' + esc(k.name) + '<div style="' + css({ color: C.teal, marginTop: 2 }) + '">max ' + fmtNum(k.weight) + '</div></th>';
+      }).join("") +
+      '<th style="' + css(merge(S.th, { textAlign: "right" })) + '">Total / ' + fmtNum(maxTotal) + '</th></tr>';
+
+    var body = staffRows.map(function (r) {
+      var ks = r.entry.kpiScores || {};
+      var total = kpis.reduce(function (a, k) {
+        var v = ks[k.name];
+        return a + (v !== "" && v != null && !isNaN(Number(v)) ? Number(v) : 0);
+      }, 0);
+      var anyEntered = kpis.some(function (k) { return ks[k.name] !== "" && ks[k.name] != null; });
+      var cells = kpis.map(function (k) {
+        var v = ks[k.name] == null ? "" : ks[k.name];
+        var over = v !== "" && Number(v) > Number(k.weight) + 1e-9;
+        return '<td style="' + css(merge(S.td, { textAlign: "right" })) + '">' +
+          numHtml({ value: v, w: 62, disabled: locked, action: "set-kpi", data: { staff: r.staff.id, kpi: k.name }, focus: "kpi:" + r.staff.id + ":" + k.id, extra: { borderColor: over ? C.red : C.line } }) + '</td>';
+      }).join("");
+      var pctRatio = maxTotal ? total / maxTotal : 0;
+      var totalColor = anyEntered ? (pctRatio >= 0.8 ? C.teal : pctRatio >= 0.6 ? C.gold : C.red) : C.mut;
+      return '<tr><td style="' + css(merge(S.td, { fontWeight: 600, position: "sticky", left: 0, background: C.panel, zIndex: 1 })) + '">' + esc(r.staff.name) + '</td>' +
+        cells +
+        '<td style="' + css(merge(S.td, { textAlign: "right", fontWeight: 700, color: totalColor })) + '">' + (anyEntered ? fmtNum(total) + " (" + fmtPct(pctRatio) + ")" : "—") + '</td></tr>';
+    }).join("");
+
+    tableHtml = '<div style="' + css({ background: C.panel, border: "1px solid " + C.line, borderRadius: 10, overflow: "hidden" }) + '">' +
+      '<div style="' + css({ overflowX: "auto", maxHeight: 520, overflowY: "auto" }) + '">' +
+        '<table style="' + css({ borderCollapse: "collapse", width: "100%" }) + '"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>' +
+      '</div></div>';
+  }
+
+  var editorRows = kpis.map(function (k) {
+    return '<tr><td style="' + css(S.td) + '"><input value="' + esc(k.name) + '" data-action="kpi-name" data-id="' + k.id + '" data-focus-id="kpiname:' + k.id + '" style="' + css(merge(S.input, { width: 300 })) + '"></td>' +
+      '<td style="' + css(S.td) + '">' + numHtml({ value: k.weight, w: 70, step: "0.05", action: "kpi-weight", data: { id: k.id }, focus: "kpiweight:" + k.id }) + '</td>' +
+      '<td style="' + css(S.td) + '"><button data-action="kpi-delete" data-id="' + k.id + '" style="' + css(merge(S.btn("danger"), { padding: "3px 8px" })) + '">✕</button></td></tr>';
+  }).join("");
+
+  var editor = '<div style="' + css(merge(S.card, { marginTop: 14 })) + '">' +
+    '<div style="' + css(S.h2) + '">Indicators for "' + esc(sel) + '"</div>' +
+    '<div style="' + css({ fontSize: 11.5, color: C.mut, marginBottom: 8 }) + '">Edit names and max weights, or add new indicators. Renaming an indicator does not move previously entered scores — do renames before scoring a month.</div>' +
+    '<table style="' + css({ borderCollapse: "collapse" }) + '"><tbody>' + editorRows + '</tbody></table>' +
+    '<button data-action="kpi-add" data-group="' + esc(sel) + '" style="' + css(merge(S.btn(), { marginTop: 8 })) + '">+ Add indicator</button></div>';
+
+  if (!isMaster()) editor = "";
+  return monthBarHtml() + lockedBannerHtml() +
+    '<div style="' + css({ fontSize: 12.5, color: C.mut, marginBottom: 10 }) + '">' +
+      (isLeader()
+        ? 'Score each KPI per staff member in points, up to the "max" shown under each indicator. A full month totals 100 points.'
+        : 'Score each KPI per staff member in points (up to the "max" shown per indicator; a full month totals 100). Totals feed the Calculator automatically (replacing the manual score) and drive the Awards tab. Leave a whole row empty to keep using a manual total score instead.') +
+    '</div>' +
+    '<div style="' + css({ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }) + '">' + groupBtns + '</div>' +
+    tableHtml + editor;
+}
+
+function awardsHtml() {
+  var cfg = data.config;
+  var month = data.months[monthKey];
+  var locked = month.locked;
+  var A = result.awards;
+  var aw = cfg.awardSettings;
+  var activeStaff = data.staff.filter(function (s) { return s.active; });
+
+  var poolCard = '<div style="' + css(merge(S.card, { flex: "1 1 320px" })) + '">' +
+    '<div style="' + css(S.h2) + '">Award pool — ' + esc(monthLabel(monthKey)) + '</div>' +
+    '<div style="' + css({ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginBottom: 8 }) + '">' +
+      '<select data-action="award-poolmode" data-focus-id="poolmode" style="' + css(merge(S.input, { width: 210 })) + '">' +
+        optionsHtml([{ value: "undistributed", label: "Fund from undistributed SC" }, { value: "manual", label: "Manual budget per month" }], aw.poolMode) +
+      '</select>' +
+      (aw.poolMode === "manual" ? numHtml({ value: month.awardPoolManual, w: 130, disabled: locked, action: "award-poolmanual", focus: "awardpoolmanual" }) : "") +
+    '</div>' +
+    '<div style="' + css({ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 13 }) + '">' +
+      '<span>Pool <b style="' + css({ color: C.gold }) + '">' + fmtRp(A.pool) + '</b></span>' +
+      '<span>Allocated <b style="' + css({ color: C.teal }) + '">' + fmtRp(A.allocated) + '</b></span>' +
+      '<span>Remaining <b>' + fmtRp(A.remaining) + '</b></span>' +
+    '</div>' +
+    (aw.poolMode === "undistributed" ? '<div style="' + css({ fontSize: 11.5, color: C.mut, marginTop: 8 }) + '">Heads-up: funding awards from undistributed SC means a high-performing month (high unlock %) shrinks the prize budget. Switch to a manual budget if you want prizes independent of team performance.</div>' : "") +
+  '</div>';
+
+  var rulesCard = '<div style="' + css(merge(S.card, { flex: "1 1 240px" })) + '">' +
+    '<div style="' + css(S.h2) + '">Rules</div>' +
+    toggleHtml({ on: aw.onePerPerson, label: "One award per person per month", action: "award-oneper" }) +
+    '<label style="' + css({ fontSize: 13, display: "flex", alignItems: "center", gap: 8, marginTop: 8 }) + '">Round prizes down to' +
+      '<select data-action="award-step" data-focus-id="awardstep" style="' + css(merge(S.input, { width: 110 })) + '">' +
+        optionsHtml([{ value: "1", label: "Rp 1" }, { value: "100", label: "Rp 100" }, { value: "1000", label: "Rp 1.000" }, { value: "5000", label: "Rp 5.000" }], aw.step) +
+      '</select></label>' +
+    '<div style="' + css({ fontSize: 11.5, color: C.mut, marginTop: 8 }) + '">Prizes round down so the total can never exceed the pool. Prize = award weight ÷ total weight of awarded categories × pool. Amounts flow into each winner\'s transfer automatically.</div>' +
+  '</div>';
+
+  var body = A.results.map(function (res) {
+    var award = res.award, winner = res.winner, metric = res.metric, amount = res.amount, source = res.source;
+    var selVal = (month.awardOverrides && month.awardOverrides[award.id]) || "";
+
+    var criteria;
+    if (award.basis === "manual") criteria = '<span style="' + css({ fontSize: 11.5, color: C.mut }) + '">Manual pick (e.g. from commission data)</span>';
+    else if (award.basis === "total") criteria = '<span style="' + css({ fontSize: 11.5, color: C.teal }) + '">Highest Total Score</span>';
+    else criteria = '<textarea rows="' + Math.min(3, Math.max(1, award.kpis.length)) + '" data-action="award-kpis" data-id="' + award.id + '" data-focus-id="awardkpis:' + award.id + '" style="' + css(merge(S.input, { width: 260, fontSize: 11.5, resize: "vertical", whiteSpace: "pre" })) + '">' + esc(award.kpis.join("\n")) + '</textarea>';
+
+    var firstOptLabel = award.basis === "manual" ? "— choose winner —" : ("Auto" + (winner && source === "auto" ? ": " + winner.staff.name : ""));
+    var winnerOpts = '<option value=""' + (selVal === "" ? " selected" : "") + '>' + esc(firstOptLabel) + '</option>' +
+      '<option value="__skip"' + (selVal === "__skip" ? " selected" : "") + '>No winner this month</option>' +
+      activeStaff.map(function (s) { return '<option value="' + s.id + '"' + (selVal === s.id ? " selected" : "") + '>' + esc(s.name) + '</option>'; }).join("");
+    var winnerBorder = source === "override" ? C.gold : source === "needs-pick" ? C.gold + "88" : C.line;
+
+    return '<tr style="' + css({ opacity: award.enabled ? 1 : 0.45 }) + '">' +
+      '<td style="' + css(S.td) + '">' + toggleHtml({ on: award.enabled, label: "", action: "award-enable", data: { id: award.id } }) + '</td>' +
+      '<td style="' + css(S.td) + '"><input value="' + esc(award.name) + '" data-action="award-name" data-id="' + award.id + '" data-focus-id="awardname:' + award.id + '" style="' + css(merge(S.input, { width: 210 })) + '"></td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right" })) + '">' + numHtml({ value: award.weight, w: 60, step: "0.1", action: "award-weight", data: { id: award.id }, focus: "awardweight:" + award.id }) + '</td>' +
+      '<td style="' + css(S.td) + '">' + criteria + '</td>' +
+      '<td style="' + css(S.td) + '"><select ' + (locked ? "disabled " : "") + 'data-action="award-winner" data-id="' + award.id + '" data-focus-id="awardwinner:' + award.id + '" style="' + css(merge(S.input, { width: 200, borderColor: winnerBorder })) + '">' + winnerOpts + '</select></td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right", color: C.mut })) + '">' + (winner && award.basis !== "manual" ? fmtNum(metric) : "—") + '</td>' +
+      '<td style="' + css(merge(S.td, { textAlign: "right", color: amount ? C.gold : C.mut, fontWeight: 600 })) + '">' + (winner ? fmtRp(amount) : "—") + '</td>' +
+      '<td style="' + css(S.td) + '"><button data-action="award-delete" data-id="' + award.id + '" style="' + css(merge(S.btn("danger"), { padding: "3px 8px" })) + '">✕</button></td>' +
+    '</tr>';
+  }).join("");
+
+  var head = '<tr>' +
+    '<th style="' + css(S.th) + '">On</th><th style="' + css(S.th) + '">Award</th><th style="' + css(merge(S.th, { textAlign: "right" })) + '">Weight</th>' +
+    '<th style="' + css(S.th) + '">Criteria (KPI names, one per line — empty = Total Score)</th>' +
+    '<th style="' + css(S.th) + '">Winner</th><th style="' + css(merge(S.th, { textAlign: "right" })) + '">Score</th>' +
+    '<th style="' + css(merge(S.th, { textAlign: "right" })) + '">Prize</th><th style="' + css(S.th) + '"></th></tr>';
+
+  return monthBarHtml() + lockedBannerHtml() +
+    '<div style="' + css({ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }) + '">' + poolCard + rulesCard + '</div>' +
+    '<div style="' + css({ background: C.panel, border: "1px solid " + C.line, borderRadius: 10, overflow: "hidden" }) + '">' +
+      '<div style="' + css({ overflowX: "auto" }) + '"><table style="' + css({ borderCollapse: "collapse", width: "100%", minWidth: 900 }) + '"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div></div>' +
+    '<div style="' + css({ display: "flex", gap: 8, marginTop: 10 }) + '">' +
+      '<button data-action="award-add" data-basis="kpis" style="' + css(S.btn()) + '">+ KPI-based award</button>' +
+      '<button data-action="award-add" data-basis="total" style="' + css(S.btn()) + '">+ Total-score award</button>' +
+      '<button data-action="award-add" data-basis="manual" style="' + css(S.btn()) + '">+ Manual-pick award</button>' +
+    '</div>' +
+    '<div style="' + css({ fontSize: 11.5, color: C.mut, marginTop: 8 }) + '">Winners are chosen in list order, so when "one award per person" is on, awards higher in the list claim their winner first. Here you can see and override every pick.</div>';
+}
+
+function staffHtml() {
+  var cfg = data.config;
+  var kpiGroups = []; cfg.kpiCatalog.forEach(function (k) { if (kpiGroups.indexOf(k.group) < 0) kpiGroups.push(k.group); }); kpiGroups.sort();
+  var filtered = data.staff.filter(function (s) { return s.name.toLowerCase().indexOf(staffFilter.toLowerCase()) >= 0; });
+
+  var rows = filtered.map(function (s) {
+    var groupOpts = '<option value=""' + (!s.kpiGroup ? " selected" : "") + '>Same as team</option>' +
+      kpiGroups.map(function (g) { return '<option value="' + esc(g) + '"' + (s.kpiGroup === g ? " selected" : "") + '>' + esc(g) + '</option>'; }).join("");
+    return '<tr style="' + css({ opacity: s.active ? 1 : 0.45 }) + '">' +
+      '<td style="' + css(S.td) + '"><input value="' + esc(s.name) + '" data-action="staff-name" data-id="' + s.id + '" data-focus-id="staff:' + s.id + ':name" style="' + css(merge(S.input, { width: 190 })) + '"></td>' +
+      '<td style="' + css(S.td) + '"><input list="teams" value="' + esc(s.team) + '" data-action="staff-team" data-id="' + s.id + '" data-focus-id="staff:' + s.id + ':team" style="' + css(merge(S.input, { width: 130 })) + '"></td>' +
+      '<td style="' + css(S.td) + '"><input list="levels" value="' + esc(s.level) + '" data-action="staff-level" data-id="' + s.id + '" data-focus-id="staff:' + s.id + ':level" style="' + css(merge(S.input, { width: 120 })) + '"></td>' +
+      '<td style="' + css(S.td) + '"><select data-action="staff-kpigroup" data-id="' + s.id + '" data-focus-id="staffkpi:' + s.id + '" style="' + css(merge(S.input, { width: 160 })) + '">' + groupOpts + '</select></td>' +
+      '<td style="' + css(S.td) + '"><input type="date" value="' + esc(s.startDate || "") + '" data-action="staff-startdate" data-id="' + s.id + '" data-focus-id="staffdate:' + s.id + '" style="' + css(merge(S.input, { width: 140 })) + '"></td>' +
+      '<td style="' + css(S.td) + '">' + numHtml({ value: s.tenureOverride == null ? "" : s.tenureOverride, w: 70, step: "0.1", ph: "auto", action: "staff-tenure", data: { id: s.id }, focus: "stafften:" + s.id }) + '</td>' +
+      '<td style="' + css(S.td) + '">' + toggleHtml({ on: s.active, label: "", action: "staff-active", data: { id: s.id } }) + '</td>' +
+      '<td style="' + css(S.td) + '"><button data-action="staff-delete" data-id="' + s.id + '" style="' + css(merge(S.btn("danger"), { padding: "3px 8px" })) + '">Delete</button></td>' +
+    '</tr>';
+  }).join("");
+
+  var head = '<tr><th style="' + css(S.th) + '">Name</th><th style="' + css(S.th) + '">Team</th><th style="' + css(S.th) + '">Level</th>' +
+    '<th style="' + css(S.th) + '">KPI group</th><th style="' + css(S.th) + '">Start date</th>' +
+    '<th style="' + css(S.th) + '">Tenure override</th><th style="' + css(S.th) + '">Active</th><th style="' + css(S.th) + '"></th></tr>';
+
+  var pasteCard = '<div style="' + css(S.card) + '">' +
+    '<div style="' + css(S.h2) + '">Paste from a spreadsheet</div>' +
+    '<div style="' + css({ fontSize: 12, color: C.mut, marginBottom: 8 }) + '">One employee per line: <code style="' + css({ color: C.teal }) + '">Name, Team, Level, StartDate (YYYY-MM-DD), TenureOverride</code> — only Name is required.</div>' +
+    '<textarea id="paste-staff" rows="4" placeholder="Contoh:&#10;Budi Santoso&#9;Kitchen&#9;Staff&#9;2025-03-01" style="' + css(merge(S.input, { fontFamily: "monospace", resize: "vertical" })) + '"></textarea>' +
+    '<div style="' + css({ marginTop: 8 }) + '"><button data-action="import-staff" style="' + css(S.btn("primary")) + '">Import lines</button></div></div>';
+
+  return '<div style="' + css({ display: "flex", gap: 10, marginBottom: 12, flexWrap: "wrap", alignItems: "center" }) + '">' +
+      '<input placeholder="Search staff…" value="' + esc(staffFilter) + '" data-action="staff-filter" data-focus-id="stafffilter" style="' + css(merge(S.input, { width: 220 })) + '">' +
+      '<button data-action="staff-add" style="' + css(S.btn("primary")) + '">+ Add staff</button>' +
+      '<span style="' + css({ fontSize: 12, color: C.mut }) + '">' + data.staff.filter(function (s) { return s.active; }).length + ' active of ' + data.staff.length + '</span>' +
+    '</div>' +
+    '<div style="' + css({ background: C.panel, border: "1px solid " + C.line, borderRadius: 10, overflow: "hidden", marginBottom: 16 }) + '">' +
+      '<div style="' + css({ overflowX: "auto", maxHeight: 480, overflowY: "auto" }) + '"><table style="' + css({ borderCollapse: "collapse", width: "100%", minWidth: 900 }) + '"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div></div>' +
+    pasteCard +
+    '<div style="' + css({ fontSize: 12, color: C.mut, marginTop: 10 }) + '">KPI group controls which scoring matrix a person appears in — useful for role-based sets like Head Chef or Restaurant Manager. Tenure override sets the tenure multiplier directly; add a start date and tenure recalculates automatically per service month.</div>';
+}
+
+function ruleTableHtml(title, subtitle, path, cols) {
+  var rowsHtml = data.config[path].map(function (row, i) {
+    var cells = cols.map(function (c) {
+      var cell;
+      if (c.type === "select") {
+        cell = '<select data-action="rule-edit" data-path="' + path + '" data-index="' + i + '" data-key="' + c.key + '" data-type="select" data-focus-id="rule:' + path + ':' + i + ':' + c.key + '" style="' + css(merge(S.input, { width: 90 })) + '">' +
+          c.options.map(function (o) { return '<option value="' + esc(o) + '"' + (String(row[c.key]) === String(o) ? " selected" : "") + '>' + esc(o) + '</option>'; }).join("") + '</select>';
+      } else if (c.type === "number") {
+        cell = numHtml({ value: row[c.key], w: 72, step: "0.05", action: "rule-edit", data: { path: path, index: i, key: c.key, type: "number" }, focus: "rule:" + path + ":" + i + ":" + c.key });
+      } else {
+        cell = '<input value="' + esc(row[c.key]) + '" data-action="rule-edit" data-path="' + path + '" data-index="' + i + '" data-key="' + c.key + '" data-type="text" data-focus-id="rule:' + path + ':' + i + ':' + c.key + '" style="' + css(merge(S.input, { width: 130 })) + '">';
+      }
+      return '<td style="' + css(S.td) + '">' + cell + '</td>';
+    }).join("");
+    return '<tr>' + cells + '<td style="' + css(S.td) + '"><button data-action="rule-delete" data-path="' + path + '" data-index="' + i + '" style="' + css(merge(S.btn("danger"), { padding: "3px 8px" })) + '">✕</button></td></tr>';
+  }).join("");
+
+  var head = '<tr>' + cols.map(function (c) { return '<th style="' + css(merge(S.th, { position: "static" })) + '">' + esc(c.label) + '</th>'; }).join("") + '<th style="' + css(merge(S.th, { position: "static" })) + '"></th></tr>';
+
+  return '<div style="' + css(merge(S.card, { flex: "1 1 300px", minWidth: 280 })) + '">' +
+    '<div style="' + css(S.h2) + '">' + esc(title) + '</div>' +
+    '<div style="' + css({ fontSize: 11.5, color: C.mut, marginBottom: 8 }) + '">' + esc(subtitle) + '</div>' +
+    '<table style="' + css({ borderCollapse: "collapse", width: "100%" }) + '"><thead>' + head + '</thead><tbody>' + rowsHtml + '</tbody></table>' +
+    '<button data-action="rule-add" data-path="' + path + '" style="' + css(merge(S.btn(), { marginTop: 8 })) + '">+ Add row</button></div>';
+}
+
+function rulesHtml() {
+  var cfg = data.config;
+  var factorToggles = [["tenure","Tenure"],["position","Position share"],["team","Team weight"],["performance","Performance"],["attendance","Attendance"],["eligibility","Eligibility"]].map(function (ff) {
+    return toggleHtml({ on: cfg.factors[ff[0]], label: ff[1], action: "factor-toggle", data: { factor: ff[0] } });
+  }).join("");
+
+  var roundingSelect = '<label style="' + css({ fontSize: 13, display: "flex", alignItems: "center", gap: 8 }) + '">Round amounts to' +
+    '<select data-action="rounding" data-focus-id="rounding" style="' + css(merge(S.input, { width: 130 })) + '">' +
+      optionsHtml([{ value: "exact", label: "Exact" }, { value: "1", label: "Rp 1" }, { value: "100", label: "Rp 100" }, { value: "1000", label: "Rp 1.000" }], cfg.rounding) +
+    '</select></label>';
+
+  var modules = '<div style="' + css(merge(S.card, { marginBottom: 14 })) + '">' +
+    '<div style="' + css(S.h2) + '">Formula modules</div>' +
+    '<div style="' + css({ fontSize: 12, color: C.mut, marginBottom: 10 }) + '">Switch any factor off and it drops out of the calculation instantly — every month recalculates live. Weighted share = product of the enabled factors; eligibility applies on top to make the effective share.</div>' +
+    '<div style="' + css({ display: "flex", gap: 22, flexWrap: "wrap" }) + '">' + factorToggles + roundingSelect + '</div>' +
+    '<div style="' + css({ fontSize: 11.5, color: C.gold, marginTop: 10 }) + '">Note: the same KPI score drives both the Performance multiplier and the Eligibility multiplier — a compounding effect carried over from the sheet. If you only want one, switch the other off.</div></div>';
+
+  var tables = [
+    ruleTableHtml("Team weights & pools", "Department weight and which SC pool the team draws from.", "teamWeights",
+      [{ key: "team", label: "Team" }, { key: "weight", label: "Weight", type: "number" }, { key: "pool", label: "Pool", type: "select", options: cfg.pools }]),
+    ruleTableHtml("Position shares", "Base share per level.", "positionShares",
+      [{ key: "level", label: "Level" }, { key: "share", label: "Share", type: "number" }]),
+    ruleTableHtml("Tenure tiers", "Multiplier from months of service. Row order never matters — tiers sort automatically.", "tenureTiers",
+      [{ key: "min", label: "From (months)", type: "number" }, { key: "mult", label: "Multiplier", type: "number" }]),
+    ruleTableHtml("Performance tiers", "Multiplier from KPI score (0\u2013100 points). Scores below the lowest tier get 0.", "perfTiers",
+      [{ key: "min", label: "From score", type: "number" }, { key: "mult", label: "Multiplier", type: "number" }]),
+    ruleTableHtml("Eligibility tiers", "Second multiplier from the same KPI score (0\u2013100 points), applied on the weighted share.", "eligTiers",
+      [{ key: "min", label: "From score", type: "number" }, { key: "mult", label: "Multiplier", type: "number" }]),
+  ].join("");
+
+  return modules + '<div style="' + css({ display: "flex", gap: 14, flexWrap: "wrap" }) + '">' + tables + '</div>';
+}
+
+function backupHtml() {
+  return '<div style="' + css({ maxWidth: 640 }) + '">' +
+    '<div style="' + css(merge(S.card, { marginBottom: 14 })) + '">' +
+      '<div style="' + css(S.h2) + '">Export</div>' +
+      '<div style="' + css({ fontSize: 12.5, color: C.mut, marginBottom: 10 }) + '">Data saves automatically inside this browser. Download a JSON backup after each payout — it\'s your audit trail and recovery path.</div>' +
+      '<div style="' + css({ display: "flex", gap: 8 }) + '">' +
+        '<button data-action="export-json" style="' + css(S.btn("primary")) + '">Download full backup (JSON)</button>' +
+        '<button data-action="export-csv" style="' + css(S.btn()) + '">CSV for ' + esc(monthLabel(monthKey)) + '</button>' +
+      '</div></div>' +
+    '<div style="' + css(merge(S.card, { marginBottom: 14 })) + '">' +
+      '<div style="' + css(S.h2) + '">Restore from backup</div>' +
+      '<textarea id="import-text" rows="5" placeholder="Paste the content of a backup JSON file here…" style="' + css(merge(S.input, { fontFamily: "monospace", resize: "vertical" })) + '"></textarea>' +
+      '<div style="' + css({ marginTop: 8 }) + '"><button data-action="import-json" style="' + css(S.btn()) + '">Restore (replaces current data)</button></div></div>' +
+    '<div style="' + css(merge(S.card, { borderColor: C.red + "44" })) + '">' +
+      '<div style="' + css(merge(S.h2, { color: C.red })) + '">Reset</div>' +
+      '<div style="' + css({ fontSize: 12.5, color: C.mut, marginBottom: 10 }) + '">Restores the workbook seed (staff, KPI matrices, awards, rule tables). All monthly entries are lost.</div>' +
+      '<button data-action="reset" style="' + css(S.btn("danger")) + '">Reset to workbook seed</button></div></div>';
+}
+
+function datalists() {
+  var cfg = data.config;
+  return '<datalist id="teams">' + cfg.teamWeights.map(function (t) { return '<option value="' + esc(t.team) + '"></option>'; }).join("") + '</datalist>' +
+    '<datalist id="levels">' + cfg.positionShares.map(function (p) { return '<option value="' + esc(p.level) + '"></option>'; }).join("") + '</datalist>';
+}
+
+function buildHtml() {
+  if (!data.users || data.users.length === 0) return setupHtml();
+  if (!me()) return loginHtml();
+  if (allowedTabs().indexOf(tab) < 0) tab = allowedTabs()[0];
+
+  var content = "";
+  if (tab === "calc" && result) content = calcHtml();
+  else if (tab === "kpi" && result) content = kpiHtml();
+  else if (tab === "awards" && result) content = awardsHtml();
+  else if (tab === "staff") content = staffHtml();
+  else if (tab === "rules") content = rulesHtml();
+  else if (tab === "users") content = usersHtml();
+  else if (tab === "backup") content = backupHtml();
+
+  return '<div style="' + css({ minHeight: "100vh", background: C.bg, color: C.text, fontFamily: "'Segoe UI', system-ui, sans-serif", padding: "18px 20px 60px" }) + '">' +
+    '<div style="' + css({ maxWidth: 1220, margin: "0 auto" }) + '">' +
+      '<div style="' + css({ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 4, flexWrap: "wrap" }) + '">' +
+        '<h1 style="' + css({ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 26, fontWeight: 400, margin: 0 }) + '">' + (isLeader() ? "Team KPI Evaluation" : "Service Charge &amp; KPI Suite") + '</h1>' +
+        '<span style="' + css({ fontSize: 12, color: C.terra, letterSpacing: "0.14em", textTransform: "uppercase" }) + '">Divino Gili Air</span>' +
+      '</div>' +
+      '<div style="' + css({ fontSize: 12.5, color: C.mut, marginBottom: 14 }) + '">' +
+        (isLeader()
+          ? "Monthly team evaluation — score each KPI for your team members. Your scores are saved automatically."
+          : "Score KPIs → totals feed the calculator → awards fund themselves from undistributed SC → one transfer amount per person. Every rule editable, every month reproducible.") +
+      '</div>' +
+      tabsHtml() + content + datalists() +
+    '</div>' + attImportHtml() + '</div>';
+}
+
+/* ---- focus preservation across full re-render ---- */
+function captureFocus() {
+  var a = document.activeElement;
+  if (!a || !a.dataset || !a.dataset.focusId) return null;
+  var s = null, e = null;
+  try { s = a.selectionStart; e = a.selectionEnd; } catch (err) {}
+  return { id: a.dataset.focusId, s: s, e: e };
+}
+function restoreFocus(f) {
+  if (!f) return;
+  var el = app.querySelector('[data-focus-id="' + f.id.replace(/(["\\])/g, "\\$1") + '"]');
+  if (!el) return;
+  el.focus();
+  if (f.s != null) { try { el.setSelectionRange(f.s, f.e); } catch (err) {} }
+}
+
+function render() {
+  try { document.title = (isLeader() ? "Team KPI Evaluation" : "Service Charge & KPI Suite") + " \u2014 Divino Gili Air"; } catch (e) {}
+  var f = captureFocus();
+  if (!data.months[monthKey]) {
+    var ks = Object.keys(data.months).sort();
+    monthKey = ks[ks.length - 1];
+  }
+  result = (data && data.months[monthKey]) ? computeMonth(data, monthKey) : null;
+  app.innerHTML = buildHtml();
+  restoreFocus(f);
+}
+
+/* ================= Event handling (delegation) ================= */
+
+function handleValue(a, t) {
+  if (!valueAllowed(a)) return;
+  var v = t.value;
+  switch (a) {
+    case "std-workdays": up(function (d) { d.months[monthKey].stdWorkDays = Number(v) || 0; }); break;
+    case "set-scpool": up(function (d) { d.months[monthKey].scPools[t.dataset.pool] = v; }); break;
+    case "set-score": setEntry(t.dataset.staff, "score", v); break;
+    case "set-entry": setEntry(t.dataset.staff, t.dataset.field, v); break;
+    case "set-kpi": setKpiScore(t.dataset.staff, t.dataset.kpi, v); break;
+    case "kpi-name": up(function (d) { var k = d.config.kpiCatalog.filter(function (x) { return x.id === t.dataset.id; })[0]; if (k) k.name = v; }); break;
+    case "kpi-weight": up(function (d) { var k = d.config.kpiCatalog.filter(function (x) { return x.id === t.dataset.id; })[0]; if (k) k.weight = v; }); break;
+    case "award-name": up(function (d) { var x = d.config.awards.filter(function (y) { return y.id === t.dataset.id; })[0]; if (x) x.name = v; }); break;
+    case "award-weight": up(function (d) { var x = d.config.awards.filter(function (y) { return y.id === t.dataset.id; })[0]; if (x) x.weight = v; }); break;
+    case "award-kpis": up(function (d) { var x = d.config.awards.filter(function (y) { return y.id === t.dataset.id; })[0]; if (x) x.kpis = v.split("\n").map(function (s) { return s.trim(); }).filter(Boolean); }); break;
+    case "award-poolmanual": up(function (d) { d.months[monthKey].awardPoolManual = v; }); break;
+    case "award-poolmode": up(function (d) { d.config.awardSettings.poolMode = v; }); break;
+    case "award-step": up(function (d) { d.config.awardSettings.step = v; }); break;
+    case "award-winner": up(function (d) {
+      var m = d.months[monthKey];
+      if (!m.awardOverrides) m.awardOverrides = {};
+      if (v) m.awardOverrides[t.dataset.id] = v; else delete m.awardOverrides[t.dataset.id];
+    }); break;
+    case "rounding": up(function (d) { d.config.rounding = v; }); break;
+    case "month-select": monthKey = v; expanded = null; render(); break;
+    case "staff-name": up(function (d) { var s = d.staff.filter(function (x) { return x.id === t.dataset.id; })[0]; if (s) s.name = v; }); break;
+    case "staff-team": up(function (d) { var s = d.staff.filter(function (x) { return x.id === t.dataset.id; })[0]; if (s) s.team = v; }); break;
+    case "staff-level": up(function (d) { var s = d.staff.filter(function (x) { return x.id === t.dataset.id; })[0]; if (s) s.level = v; }); break;
+    case "staff-kpigroup": up(function (d) { var s = d.staff.filter(function (x) { return x.id === t.dataset.id; })[0]; if (s) s.kpiGroup = v; }); break;
+    case "staff-startdate": up(function (d) { var s = d.staff.filter(function (x) { return x.id === t.dataset.id; })[0]; if (s) { s.startDate = v; if (v) s.tenureOverride = null; } }); break;
+    case "staff-tenure": up(function (d) { var s = d.staff.filter(function (x) { return x.id === t.dataset.id; })[0]; if (s) s.tenureOverride = v === "" ? null : v; }); break;
+    case "staff-filter": staffFilter = v; render(); break;
+    case "rule-edit": up(function (d) { d.config[t.dataset.path][Number(t.dataset.index)][t.dataset.key] = v; }); break;
+    case "user-name": up(function (d) { var u = d.users.filter(function (x) { return x.id === t.dataset.id; })[0]; if (u) u.name = v; }); break;
+    case "att-opt": if (att) { att.opts[t.dataset.opt] = v; render(); } break;
+    case "att-target": if (att && att.sheets[Number(t.dataset.idx)]) { att.sheets[Number(t.dataset.idx)].target = v; render(); } break;
+    default: break;
+  }
+}
+
+function handleClick(a, btn) {
+  if (!clickAllowed(a)) return;
+  var d = btn.dataset;
+  switch (a) {
+    /* ---- auth & user management ---- */
+    case "setup-master": {
+      var n = (document.getElementById("setup-name") || {}).value || "";
+      var p1 = (document.getElementById("setup-pass") || {}).value || "";
+      var p2 = (document.getElementById("setup-pass2") || {}).value || "";
+      var err = document.getElementById("setup-err");
+      var msg = "";
+      if (!n.trim()) msg = "Please enter a name.";
+      else if (p1.length < 4) msg = "Password needs at least 4 characters.";
+      else if (p1 !== p2) msg = "Passwords do not match.";
+      if (msg) { if (err) err.textContent = msg; return; }
+      var u = { id: uid(), name: n.trim(), role: "master", pass: hashPass(p1), groups: [] };
+      data.users.push(u);
+      currentUserId = u.id; rememberSession();
+      tab = "calc"; saveNow(); render();
+      break;
+    }
+    case "login": {
+      var sel = document.getElementById("login-user");
+      var pw = (document.getElementById("login-pass") || {}).value || "";
+      var lerr = document.getElementById("login-err");
+      var uid2 = sel ? sel.value : "";
+      var user = data.users.filter(function (x) { return x.id === uid2; })[0];
+      if (!user || user.pass !== hashPass(pw)) {
+        if (lerr) lerr.textContent = "Wrong password for that account.";
+        return;
+      }
+      currentUserId = user.id; rememberSession();
+      tab = allowedTabs()[0]; render();
+      break;
+    }
+    case "logout": currentUserId = null; rememberSession(); render(); break;
+    case "cloud-pull": pullFromCloud(); break;
+    case "user-add": {
+      var nn = (document.getElementById("newuser-name") || {}).value || "";
+      var np = (document.getElementById("newuser-pass") || {}).value || "";
+      var nr = (document.getElementById("newuser-role") || {}).value || "leader";
+      var uerr = document.getElementById("newuser-err");
+      var umsg = "";
+      if (!nn.trim()) umsg = "Please enter a name.";
+      else if (np.length < 4) umsg = "Password needs at least 4 characters.";
+      else if (data.users.some(function (x) { return norm(x.name) === norm(nn); })) umsg = "That name already exists.";
+      if (umsg) { if (uerr) uerr.textContent = umsg; return; }
+      up(function (x) { x.users.push({ id: uid(), name: nn.trim(), role: nr === "master" ? "master" : "leader", pass: hashPass(np), groups: [] }); });
+      break;
+    }
+    case "user-delete": {
+      if (d.id === currentUserId) { alert("You cannot delete the account you are logged in with."); break; }
+      var du = data.users.filter(function (x) { return x.id === d.id; })[0];
+      if (confirm('Delete the account "' + (du ? du.name : "") + '"?')) up(function (x) { x.users = x.users.filter(function (y) { return y.id !== d.id; }); });
+      break;
+    }
+    case "user-resetpass": {
+      var ru = data.users.filter(function (x) { return x.id === d.id; })[0];
+      if (!ru) break;
+      var npw = prompt('New password for "' + ru.name + '" (min 4 characters):');
+      if (npw == null) break;
+      if (npw.length < 4) { alert("Password needs at least 4 characters."); break; }
+      up(function (x) { var y = x.users.filter(function (z) { return z.id === d.id; })[0]; if (y) y.pass = hashPass(npw); });
+      alert("Password updated.");
+      break;
+    }
+    case "user-group-toggle": up(function (x) {
+      var gu = x.users.filter(function (y) { return y.id === d.id; })[0];
+      if (!gu) return;
+      if (!gu.groups) gu.groups = [];
+      var idx = -1;
+      gu.groups.forEach(function (g, i) { if (norm(g) === norm(d.group)) idx = i; });
+      if (idx >= 0) gu.groups.splice(idx, 1); else gu.groups.push(d.group);
+    }); break;
+    case "tab": tab = d.tab; render(); break;
+    case "add-month": addMonth(); break;
+    case "lock-toggle": up(function (x) { x.months[monthKey].locked = !x.months[monthKey].locked; }); break;
+    case "export-csv": exportCSV(); break;
+    case "export-json": exportJSON(); break;
+    case "import-json": importJSON(); break;
+    case "import-staff": importPastedStaff(); break;
+    case "att-open": attGen++; att = { open: true, step: "pick", fileName: "", error: "", sheets: [], result: null,
+        opts: { days: "presentWorkday", total: "presentPlusAbsence", updateStartDates: true, addUnmatched: false } }; render(); break;
+    case "att-close": attGen++; att = null; render(); break;
+    case "att-retry": attGen++; if (att) { att.step = "pick"; att.error = ""; att.sheets = []; } render(); break;
+    case "att-apply": applyAttImport(); break;
+    case "att-flag": {
+      if (!att) break;
+      var flag = d.flag || "";
+      if (flag.indexOf("sheet:") === 0) { var si = Number(flag.slice(6)); if (att.sheets[si]) att.sheets[si].include = !att.sheets[si].include; }
+      else att.opts[flag] = !att.opts[flag];
+      render();
+      break;
+    }
+    case "reset":
+      if (confirm("Reset everything to the original workbook seed? This cannot be undone unless you have a backup. (User accounts are kept.)")) {
+        var keepUsers = data.users;
+        data = seedData(); data.users = keepUsers;
+        monthKey = currentMonthKey(); saveNow(); render();
+      }
+      break;
+    case "toggle-expand": expanded = expanded === d.staff ? null : d.staff; render(); break;
+    case "warnings-toggle": showWarnings = !showWarnings; render(); break;
+    case "kpi-group-select": kpiGroupSel = d.group; render(); break;
+    case "kpi-delete": up(function (x) { x.config.kpiCatalog = x.config.kpiCatalog.filter(function (k) { return k.id !== d.id; }); }); break;
+    case "kpi-add": up(function (x) { x.config.kpiCatalog.push({ id: uid(), group: d.group, name: "New indicator", weight: 10 }); }); break;
+    case "award-enable": up(function (x) { var w = x.config.awards.filter(function (y) { return y.id === d.id; })[0]; if (w) w.enabled = !w.enabled; }); break;
+    case "award-delete": {
+      var w = data.config.awards.filter(function (y) { return y.id === d.id; })[0];
+      if (confirm('Delete the award "' + (w ? w.name : "") + '"?')) up(function (x) { x.config.awards = x.config.awards.filter(function (y) { return y.id !== d.id; }); });
+      break;
+    }
+    case "award-add": up(function (x) {
+      var basis = d.basis;
+      x.config.awards.push({ id: uid(), name: "New award", weight: 1, basis: basis, kpis: basis === "kpis" ? ["Cooperation"] : [], enabled: true });
+    }); break;
+    case "award-oneper": up(function (x) { x.config.awardSettings.onePerPerson = !x.config.awardSettings.onePerPerson; }); break;
+    case "factor-toggle": up(function (x) { x.config.factors[d.factor] = !x.config.factors[d.factor]; }); break;
+    case "rule-delete": up(function (x) { x.config[d.path].splice(Number(d.index), 1); }); break;
+    case "rule-add": up(function (x) { x.config[d.path].push(RULE_NEW[d.path]()); }); break;
+    case "staff-add": up(function (x) { x.staff.unshift({ id: uid(), name: "", team: "", level: "Staff", startDate: "", tenureOverride: null, active: true, kpiGroup: "" }); }); break;
+    case "staff-active": up(function (x) { var s = x.staff.filter(function (y) { return y.id === d.id; })[0]; if (s) s.active = !s.active; }); break;
+    case "staff-delete": {
+      var s = data.staff.filter(function (y) { return y.id === d.id; })[0];
+      if (confirm("Delete " + (s && s.name ? s.name : "this staff member") + "? Their monthly entries will also be removed.")) {
+        up(function (x) {
+          x.staff = x.staff.filter(function (y) { return y.id !== d.id; });
+          Object.keys(x.months).forEach(function (mk) { delete x.months[mk].entries[d.id]; });
+        });
+      }
+      break;
+    }
+    default: break;
+  }
+}
+
+function attachListeners() {
+  app.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-action]");
+    if (!btn || !app.contains(btn)) return;
+    handleClick(btn.dataset.action, btn);
+  });
+  app.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t.dataset || !t.dataset.action) return;
+    if (t.tagName === "SELECT" || t.type === "date") return; // handled on 'change'
+    if (t.dataset.num) sanitizeNum(t);
+    handleValue(t.dataset.action, t);
+  });
+  app.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    var id = e.target && e.target.id;
+    if (id === "login-pass" || id === "login-user") { var b = document.getElementById("login-btn"); if (b) b.click(); }
+    if (id === "setup-name" || id === "setup-pass" || id === "setup-pass2") { var b2 = document.getElementById("setup-btn"); if (b2) b2.click(); }
+    if (id === "newuser-name" || id === "newuser-pass") { var b3 = document.getElementById("newuser-btn"); if (b3) b3.click(); }
+  });
+  app.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t.dataset || !t.dataset.action) return;
+    if (t.type === "file" && t.dataset.action === "att-file") { if (clickAllowed("att-open")) handleAttFile(t.files && t.files[0]); return; }
+    if (t.tagName !== "SELECT" && t.type !== "date") return; // inputs handled on 'input'
+    handleValue(t.dataset.action, t);
+  });
+}
+
+/* ================= Boot ================= */
+
+function boot() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      data = migrate(JSON.parse(raw));
+      // Persist only if migration actually changed something (e.g. the one-time
+      // start-date / employee-ID backfill), so ordinary loads don't rewrite storage.
+      var reser = JSON.stringify(data);
+      if (reser !== raw) { try { localStorage.setItem(STORAGE_KEY, reser); } catch (e2) {} }
+      var keys = Object.keys(data.months || {}).sort();
+      if (keys.length && !data.months[currentMonthKey()]) monthKey = keys[keys.length - 1];
+    }
+  } catch (e) { data = null; }
+  if (!data) {
+    data = seedData();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  restoreSession();
+  if (isLeader()) tab = "kpi";
+  attachListeners();
+  initCloud();
+  render();
+
+  /* If Supabase is configured, the cloud copy is the shared source of truth.
+     Pull it after the first paint; if the cloud is empty, seed it with what we have. */
+  if (cloudReady) {
+    cloudLoad().then(function (remote) {
+      if (remote) {
+        try {
+          data = migrate(remote);
+          var keys = Object.keys(data.months || {}).sort();
+          if (keys.length && !data.months[monthKey]) monthKey = keys[keys.length - 1];
+          restoreSession();
+          if (isLeader()) tab = "kpi";
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+        } catch (e) {}
+        render();
+      } else {
+        cloudSave(); // cloud row doesn't exist yet — create it from local data
+      }
+    });
+  }
+}
+
+boot();
+
+})();
+</script>
+
+
+</body></html>
